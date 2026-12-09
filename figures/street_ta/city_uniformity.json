@@ -1,0 +1,271 @@
+{
+ "Phoenix": {
+  "qc": {
+   "stations_bad_height_or_moved": 5,
+   "reports_gross": 536,
+   "stations_under_40_reports": 2,
+   "stations_noisy": 1,
+   "stations_used": 128,
+   "reports_used": 65494
+  },
+  "stations_non_citizen": 35,
+  "n_hot_days": 37,
+  "hot_threshold_hrrr_15h_c": 42.3,
+  "no_citizen 15:00 hot": {
+   "n_times": 27,
+   "obs_sd": 1.44,
+   "obs_p90_p10": 2.93,
+   "hrrr_sd": 1.27,
+   "below_grid_sd": 1.09,
+   "close_pairs_mean_abs": 3.34,
+   "close_pair_reports": 1
+  },
+  "no_citizen 15:00 other": {
+   "n_times": 236,
+   "obs_sd": 1.28,
+   "obs_p90_p10": 2.81,
+   "hrrr_sd": 0.59,
+   "below_grid_sd": 1.06,
+   "close_pairs_mean_abs": 3.09,
+   "close_pair_reports": 9
+  },
+  "no_citizen 04:00 hot": {
+   "n_times": 27,
+   "obs_sd": 1.54,
+   "obs_p90_p10": 3.25,
+   "hrrr_sd": 0.87,
+   "below_grid_sd": 1.49,
+   "close_pairs_mean_abs": 3.34,
+   "close_pair_reports": 2
+  },
+  "no_citizen 04:00 other": {
+   "n_times": 233,
+   "obs_sd": 1.39,
+   "obs_p90_p10": 3.26,
+   "hrrr_sd": 0.68,
+   "below_grid_sd": 1.29,
+   "close_pairs_mean_abs": 2.64,
+   "close_pair_reports": 4
+  },
+  "all 15:00 hot": {
+   "n_times": 37,
+   "obs_sd": 1.4,
+   "obs_p90_p10": 3.33,
+   "hrrr_sd": 0.87,
+   "below_grid_sd": 1.25,
+   "close_pairs_mean_abs": 1.52,
+   "close_pair_reports": 289
+  },
+  "all 15:00 other": {
+   "n_times": 329,
+   "obs_sd": 1.37,
+   "obs_p90_p10": 3.33,
+   "hrrr_sd": 0.73,
+   "below_grid_sd": 1.24,
+   "close_pairs_mean_abs": 1.46,
+   "close_pair_reports": 2566
+  },
+  "all 04:00 hot": {
+   "n_times": 37,
+   "obs_sd": 1.62,
+   "obs_p90_p10": 3.89,
+   "hrrr_sd": 0.89,
+   "below_grid_sd": 1.43,
+   "close_pairs_mean_abs": 0.87,
+   "close_pair_reports": 265
+  },
+  "all 04:00 other": {
+   "n_times": 328,
+   "obs_sd": 1.31,
+   "obs_p90_p10": 3.28,
+   "hrrr_sd": 0.77,
+   "below_grid_sd": 1.13,
+   "close_pairs_mean_abs": 0.86,
+   "close_pair_reports": 2440
+  }
+ },
+ "Austin": {
+  "qc": {
+   "stations_bad_height_or_moved": 2,
+   "reports_gross": 467,
+   "stations_under_40_reports": 5,
+   "stations_noisy": 0,
+   "stations_used": 73,
+   "reports_used": 34812
+  },
+  "stations_non_citizen": 4,
+  "n_hot_days": 37,
+  "hot_threshold_hrrr_15h_c": 38.1,
+  "all 15:00 hot": {
+   "n_times": 36,
+   "obs_sd": 1.12,
+   "obs_p90_p10": 2.78,
+   "hrrr_sd": 0.58,
+   "below_grid_sd": 1.24,
+   "close_pairs_mean_abs": 1.05,
+   "close_pair_reports": 68
+  },
+  "all 15:00 other": {
+   "n_times": 327,
+   "obs_sd": 1.2,
+   "obs_p90_p10": 2.78,
+   "hrrr_sd": 0.67,
+   "below_grid_sd": 1.3,
+   "close_pairs_mean_abs": 0.97,
+   "close_pair_reports": 806
+  },
+  "all 04:00 hot": {
+   "n_times": 37,
+   "obs_sd": 0.63,
+   "obs_p90_p10": 1.67,
+   "hrrr_sd": 0.53,
+   "below_grid_sd": 0.64,
+   "close_pairs_mean_abs": 0.98,
+   "close_pair_reports": 65
+  },
+  "all 04:00 other": {
+   "n_times": 325,
+   "obs_sd": 0.66,
+   "obs_p90_p10": 1.67,
+   "hrrr_sd": 0.45,
+   "below_grid_sd": 0.64,
+   "close_pairs_mean_abs": 1.03,
+   "close_pair_reports": 722
+  }
+ },
+ "San Diego": {
+  "qc": {
+   "stations_bad_height_or_moved": 2,
+   "reports_gross": 497,
+   "stations_under_40_reports": 2,
+   "stations_noisy": 0,
+   "stations_used": 130,
+   "reports_used": 73230
+  },
+  "stations_non_citizen": 50,
+  "n_hot_days": 37,
+  "hot_threshold_hrrr_15h_c": 27.4,
+  "no_citizen 15:00 hot": {
+   "n_times": 37,
+   "obs_sd": 3.5,
+   "obs_p90_p10": 9.3,
+   "hrrr_sd": 3.8,
+   "below_grid_sd": 1.28,
+   "close_pairs_mean_abs": 1.34,
+   "close_pair_reports": 41
+  },
+  "no_citizen 15:00 other": {
+   "n_times": 327,
+   "obs_sd": 2.67,
+   "obs_p90_p10": 6.64,
+   "hrrr_sd": 2.98,
+   "below_grid_sd": 1.12,
+   "close_pairs_mean_abs": 1.44,
+   "close_pair_reports": 359
+  },
+  "no_citizen 04:00 hot": {
+   "n_times": 36,
+   "obs_sd": 1.75,
+   "obs_p90_p10": 3.93,
+   "hrrr_sd": 1.09,
+   "below_grid_sd": 1.53,
+   "close_pairs_mean_abs": 1.35,
+   "close_pair_reports": 53
+  },
+  "no_citizen 04:00 other": {
+   "n_times": 327,
+   "obs_sd": 1.31,
+   "obs_p90_p10": 3.1,
+   "hrrr_sd": 1.0,
+   "below_grid_sd": 0.93,
+   "close_pairs_mean_abs": 1.17,
+   "close_pair_reports": 381
+  },
+  "all 15:00 hot": {
+   "n_times": 37,
+   "obs_sd": 3.83,
+   "obs_p90_p10": 10.3,
+   "hrrr_sd": 3.83,
+   "below_grid_sd": 1.58,
+   "close_pairs_mean_abs": 1.58,
+   "close_pair_reports": 377
+  },
+  "all 15:00 other": {
+   "n_times": 329,
+   "obs_sd": 2.81,
+   "obs_p90_p10": 7.51,
+   "hrrr_sd": 3.0,
+   "below_grid_sd": 1.44,
+   "close_pairs_mean_abs": 1.6,
+   "close_pair_reports": 3490
+  },
+  "all 04:00 hot": {
+   "n_times": 36,
+   "obs_sd": 1.52,
+   "obs_p90_p10": 3.16,
+   "hrrr_sd": 0.96,
+   "below_grid_sd": 1.38,
+   "close_pairs_mean_abs": 0.88,
+   "close_pair_reports": 380
+  },
+  "all 04:00 other": {
+   "n_times": 329,
+   "obs_sd": 1.12,
+   "obs_p90_p10": 2.65,
+   "hrrr_sd": 0.86,
+   "below_grid_sd": 0.82,
+   "close_pairs_mean_abs": 0.59,
+   "close_pair_reports": 3480
+  }
+ },
+ "Los Angeles (heatwave_uniformity.py)": {
+  "no_citizen 15:00 hot": {
+   "obs_sd": 3.77,
+   "obs_p90_p10": 9.39,
+   "hrrr_sd": 3.66,
+   "below_grid_sd": 1.31
+  },
+  "no_citizen 15:00 other": {
+   "obs_sd": 3.38,
+   "obs_p90_p10": 9.1,
+   "hrrr_sd": 3.46,
+   "below_grid_sd": 1.32
+  },
+  "no_citizen 04:00 hot": {
+   "obs_sd": 2.69,
+   "obs_p90_p10": 7.08,
+   "hrrr_sd": 1.89,
+   "below_grid_sd": 2.37
+  },
+  "no_citizen 04:00 other": {
+   "obs_sd": 2.04,
+   "obs_p90_p10": 4.88,
+   "hrrr_sd": 1.5,
+   "below_grid_sd": 1.63
+  },
+  "all 15:00 hot": {
+   "obs_sd": 4.11,
+   "obs_p90_p10": 11.06,
+   "hrrr_sd": 4.25,
+   "below_grid_sd": 1.51
+  },
+  "all 15:00 other": {
+   "obs_sd": 3.61,
+   "obs_p90_p10": 9.79,
+   "hrrr_sd": 3.82,
+   "below_grid_sd": 1.55
+  },
+  "all 04:00 hot": {
+   "obs_sd": 2.64,
+   "obs_p90_p10": 6.8,
+   "hrrr_sd": 1.93,
+   "below_grid_sd": 2.29
+  },
+  "all 04:00 other": {
+   "obs_sd": 1.99,
+   "obs_p90_p10": 4.62,
+   "hrrr_sd": 1.51,
+   "below_grid_sd": 1.57
+  }
+ }
+}
