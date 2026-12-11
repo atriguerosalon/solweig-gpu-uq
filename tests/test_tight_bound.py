@@ -77,6 +77,32 @@ def test_hourly_shadows_bit_identical_with_fast_functions(altitude):
         _same(original, capped)
 
 
+def _flat_scene():
+    """Low trees and no tall buildings: height range (about 8 m) below one 78 degree step at 2 m pixels."""
+    g = torch.Generator().manual_seed(1)
+    dsm = 300.0 + 0.5 * torch.rand((N, N), generator=g)
+    dsm[20:26, 20:30] += 3.0
+    canopy = torch.zeros((N, N))
+    canopy[10:18, 10:18] = 7.0
+    canopy[30:38, 28:36] = 6.0
+    vegdem = torch.where(canopy > 0, dsm + canopy, torch.zeros_like(dsm))
+    vegdem2 = torch.where(canopy > 0, dsm + 0.25 * canopy, torch.zeros_like(dsm))
+    return dsm, vegdem, vegdem2, torch.zeros((N, N)), torch.maximum(dsm.max(), vegdem.max())
+
+
+@pytest.mark.parametrize("altitude", [78.0, 84.0, 90.0])  # steep enough that one step drops more than the range
+def test_sky_patch_shadows_bit_identical_on_a_flat_tile(altitude):
+    # without the first-step floor the loop stopped after step 1 here and vbshvegsh came out as 2 (found 7 Dec 2026)
+    dsm, vegdem, vegdem2, bush, amax = _flat_scene()
+    assert float(tight(amax, dsm, vegdem)) < 1.5 * abs(float(torch.tan(torch.tensor(altitude) * torch.pi / 180))) / 0.5
+    for az in AZIMUTHS + [225.0]:
+        args = (amax, dsm, vegdem, vegdem2, bush, az, altitude, 0.5)
+        original = shm.shadow(*args)
+        with tight_bound():
+            capped = shm.shadow(*args)
+        _same(original, capped)
+
+
 def test_restores_the_functions():
     sky, hourly = shm.shadow, sw.shadowingfunction_wallheight_23
     with fast.fast_solweig():

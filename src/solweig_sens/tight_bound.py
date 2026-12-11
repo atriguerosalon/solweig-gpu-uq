@@ -21,7 +21,15 @@ gabovea and the "last" variants) are all false, so vegsh and sh do not change. `
 maximum, not a test: it only matters where vegsh > 0, and there it already holds a value no
 more than one step's drop below ``a[p]``; the loop always runs the first step past the bound,
 so every skipped step's value is lower still. ``vbshvegsh`` keeps counting, but is turned into
-0/1 at the end, and a cell can only be non-zero there if it was before the skipped steps. Ties
+0/1 at the end, and a cell can only be non-zero there if it was before the skipped steps.
+
+One exception, in the sky-patch loop only (``shadow.shadow``): step 1 sets ``vegsh`` under a cell's own canopy and
+then zeroes ``vbshvegsh``, so that count only takes ``vegsh`` back from step 2 on. If the bound is below step 1's
+drop, the loop stops after step 1, the count stays 0 and the mask ends as 2 instead of 1. This happens on flat tiles
+for steep patches (height range below about 13 m at 2 m pixels, 6.6 m at 1 m, for the 78 degree patches), not on the
+tiles measured so far (76-109 m). So the sky-patch bound is never set below one first step's drop (at most
+sqrt(2) x tan(altitude) / scale; 1.5 x is used), which makes step 2 run whenever v2.0.0 runs it. The hourly loop
+(``shadowingfunction_wallheight_23``) counts every step and needs no such floor. Ties
 cannot flip a strict comparison, and the margin, one step's drop (about 1 cm even with the sun
 0.5 degrees above the horizon on 1 m pixels), is far above float32 rounding at these heights
 (0.00003 m at 400 m).
@@ -49,6 +57,15 @@ def tight(amaxvalue, a: torch.Tensor, vegdem: torch.Tensor) -> torch.Tensor:
     return torch.minimum(torch.as_tensor(amaxvalue, device=a.device, dtype=h.dtype), h)
 
 
+def tight_sky(amaxvalue, a: torch.Tensor, vegdem: torch.Tensor, altitude, scale) -> torch.Tensor:
+    """As tight(), but never below one first step's drop, so that shadow.shadow always reaches step 2 when the
+    original bound would (see the module docstring)."""
+    h = torch.maximum(a.max(), vegdem.max()) - a.min()
+    alt = torch.as_tensor(altitude, device=a.device, dtype=h.dtype) * (torch.pi / 180.0)
+    first_step = 1.5 * torch.abs(torch.tan(alt)) / scale  # abs: tan(90 deg) is a huge negative number in float32
+    return torch.minimum(torch.as_tensor(amaxvalue, device=a.device, dtype=h.dtype), torch.maximum(h, first_step))
+
+
 @contextlib.contextmanager
 def tight_bound() -> Iterator[None]:
     import solweig_gpu.shadow as shm
@@ -57,7 +74,8 @@ def tight_bound() -> Iterator[None]:
     sky, hourly = shm.shadow, sw.shadowingfunction_wallheight_23
 
     def shadow(amaxvalue, a, vegdem, vegdem2, bush, azimuth, altitude, scale):
-        return sky(tight(amaxvalue, a, vegdem), a, vegdem, vegdem2, bush, azimuth, altitude, scale)
+        return sky(tight_sky(amaxvalue, a, vegdem, altitude, scale), a, vegdem, vegdem2, bush, azimuth, altitude,
+                   scale)
 
     def shadowingfunction_wallheight_23(a, vegdem, vegdem2, azimuth, altitude, scale, amaxvalue, bush, walls,
                                         aspect):
