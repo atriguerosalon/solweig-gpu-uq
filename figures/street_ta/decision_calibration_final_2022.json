@@ -1,0 +1,2932 @@
+{
+ "days": 122,
+ "usable_stations": 340,
+ "complete_station_days": 32921,
+ "hours_with_data": 2919,
+ "hottest_tenth_days": [
+  "2022-08-07",
+  "2022-08-31",
+  "2022-09-01",
+  "2022-09-02",
+  "2022-09-03",
+  "2022-09-04",
+  "2022-09-05",
+  "2022-09-06",
+  "2022-09-07",
+  "2022-09-08",
+  "2022-09-09",
+  "2022-09-27"
+ ],
+ "draws": 400,
+ "boot": 500,
+ "protocols": {
+  "P1": {
+   "station_days": 32921,
+   "test_stations": 340,
+   "hourly_coverage_90": 0.893,
+   "hourly_coverage_90_hottest_tenth": 0.831,
+   "base_rate": {
+    "E32": 0.262,
+    "E35": 0.092
+   },
+   "methods": {
+    "A": {
+     "D1": {
+      "all": {
+       "coverage_90": 0.618,
+       "width": 3.62
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.771,
+       "width": 3.68
+      },
+      "MesoWest": {
+       "coverage_90": 0.595,
+       "width": 3.63
+      },
+      "CWOP": {
+       "coverage_90": 0.761,
+       "width": 3.62
+      }
+     },
+     "D2": {
+      "all": {
+       "coverage_90": 0.928,
+       "width": 1.57
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.874,
+       "width": 2.82
+      },
+      "MesoWest": {
+       "coverage_90": 0.931,
+       "width": 1.66
+      },
+      "CWOP": {
+       "coverage_90": 0.906,
+       "width": 1.16
+      }
+     },
+     "D2_35": {
+      "all": {
+       "coverage_90": 0.971,
+       "width": 0.82
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.881,
+       "width": 2.54
+      },
+      "MesoWest": {
+       "coverage_90": 0.973,
+       "width": 0.87
+      },
+      "CWOP": {
+       "coverage_90": 0.962,
+       "width": 0.58
+      }
+     },
+     "E32": {
+      "all": {
+       "brier": 0.0504,
+       "reliability": 0.0049,
+       "mean_p": 0.22,
+       "rate": 0.262
+      },
+      "hottest_tenth": {
+       "brier": 0.0421,
+       "reliability": 0.0057,
+       "mean_p": 0.775,
+       "rate": 0.813
+      },
+      "MesoWest": {
+       "brier": 0.0488,
+       "reliability": 0.0042,
+       "mean_p": 0.236,
+       "rate": 0.274
+      },
+      "CWOP": {
+       "brier": 0.062,
+       "reliability": 0.0124,
+       "mean_p": 0.153,
+       "rate": 0.219
+      }
+     },
+     "E35": {
+      "all": {
+       "brier": 0.0253,
+       "reliability": 0.0041,
+       "mean_p": 0.066,
+       "rate": 0.092
+      },
+      "hottest_tenth": {
+       "brier": 0.0835,
+       "reliability": 0.0149,
+       "mean_p": 0.451,
+       "rate": 0.54
+      },
+      "MesoWest": {
+       "brier": 0.0246,
+       "reliability": 0.0041,
+       "mean_p": 0.071,
+       "rate": 0.096
+      },
+      "CWOP": {
+       "brier": 0.0306,
+       "reliability": 0.0049,
+       "mean_p": 0.046,
+       "rate": 0.077
+      }
+     }
+    },
+    "B": {
+     "D1": {
+      "all": {
+       "coverage_90": 0.888,
+       "width": 4.22
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.919,
+       "width": 4.22
+      },
+      "MesoWest": {
+       "coverage_90": 0.904,
+       "width": 4.22
+      },
+      "CWOP": {
+       "coverage_90": 0.84,
+       "width": 4.21
+      }
+     },
+     "D2": {
+      "all": {
+       "coverage_90": 0.979,
+       "width": 2.32
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.949,
+       "width": 4.15
+      },
+      "MesoWest": {
+       "coverage_90": 0.984,
+       "width": 2.48
+      },
+      "CWOP": {
+       "coverage_90": 0.952,
+       "width": 1.66
+      }
+     },
+     "D2_35": {
+      "all": {
+       "coverage_90": 0.991,
+       "width": 1.14
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.966,
+       "width": 3.87
+      },
+      "MesoWest": {
+       "coverage_90": 0.994,
+       "width": 1.22
+      },
+      "CWOP": {
+       "coverage_90": 0.979,
+       "width": 0.79
+      }
+     },
+     "E32": {
+      "all": {
+       "brier": 0.0447,
+       "reliability": 0.0007,
+       "mean_p": 0.248,
+       "rate": 0.262
+      },
+      "hottest_tenth": {
+       "brier": 0.0385,
+       "reliability": 0.0022,
+       "mean_p": 0.787,
+       "rate": 0.813
+      },
+      "MesoWest": {
+       "brier": 0.044,
+       "reliability": 0.0006,
+       "mean_p": 0.266,
+       "rate": 0.274
+      },
+      "CWOP": {
+       "brier": 0.051,
+       "reliability": 0.0077,
+       "mean_p": 0.173,
+       "rate": 0.219
+      }
+     },
+     "E35": {
+      "all": {
+       "brier": 0.0211,
+       "reliability": 0.0013,
+       "mean_p": 0.082,
+       "rate": 0.092
+      },
+      "hottest_tenth": {
+       "brier": 0.071,
+       "reliability": 0.0056,
+       "mean_p": 0.49,
+       "rate": 0.54
+      },
+      "MesoWest": {
+       "brier": 0.0207,
+       "reliability": 0.0012,
+       "mean_p": 0.088,
+       "rate": 0.096
+      },
+      "CWOP": {
+       "brier": 0.0251,
+       "reliability": 0.0032,
+       "mean_p": 0.056,
+       "rate": 0.077
+      }
+     }
+    },
+    "C": {
+     "D1": {
+      "all": {
+       "coverage_90": 0.91,
+       "width": 4.28
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.915,
+       "width": 4.28
+      },
+      "MesoWest": {
+       "coverage_90": 0.937,
+       "width": 4.28
+      },
+      "CWOP": {
+       "coverage_90": 0.805,
+       "width": 4.3
+      }
+     },
+     "D2": {
+      "all": {
+       "coverage_90": 0.943,
+       "width": 2.7
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.905,
+       "width": 3.76
+      },
+      "MesoWest": {
+       "coverage_90": 0.945,
+       "width": 2.75
+      },
+      "CWOP": {
+       "coverage_90": 0.933,
+       "width": 2.52
+      }
+     },
+     "D2_35": {
+      "all": {
+       "coverage_90": 0.912,
+       "width": 0.68
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.648,
+       "width": 1.02
+      },
+      "MesoWest": {
+       "coverage_90": 0.913,
+       "width": 0.7
+      },
+      "CWOP": {
+       "coverage_90": 0.9,
+       "width": 0.6
+      }
+     },
+     "E32": {
+      "all": {
+       "brier": 0.0535,
+       "reliability": 0.0001,
+       "mean_p": 0.26,
+       "rate": 0.262
+      },
+      "hottest_tenth": {
+       "brier": 0.0431,
+       "reliability": 0.0003,
+       "mean_p": 0.813,
+       "rate": 0.813
+      },
+      "MesoWest": {
+       "brier": 0.0542,
+       "reliability": 0.0002,
+       "mean_p": 0.277,
+       "rate": 0.274
+      },
+      "CWOP": {
+       "brier": 0.0532,
+       "reliability": 0.0035,
+       "mean_p": 0.19,
+       "rate": 0.219
+      }
+     },
+     "E35": {
+      "all": {
+       "brier": 0.0244,
+       "reliability": 0.0002,
+       "mean_p": 0.09,
+       "rate": 0.092
+      },
+      "hottest_tenth": {
+       "brier": 0.0813,
+       "reliability": 0.0024,
+       "mean_p": 0.539,
+       "rate": 0.54
+      },
+      "MesoWest": {
+       "brier": 0.0242,
+       "reliability": 0.0001,
+       "mean_p": 0.096,
+       "rate": 0.096
+      },
+      "CWOP": {
+       "brier": 0.0275,
+       "reliability": 0.0014,
+       "mean_p": 0.068,
+       "rate": 0.077
+      }
+     }
+    },
+    "C_net": {
+     "D1": {
+      "all": {
+       "coverage_90": 0.893,
+       "width": 4.02
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.904,
+       "width": 3.97
+      },
+      "MesoWest": {
+       "coverage_90": 0.894,
+       "width": 3.64
+      },
+      "CWOP": {
+       "coverage_90": 0.917,
+       "width": 5.73
+      }
+     },
+     "D2": {
+      "all": {
+       "coverage_90": 0.943,
+       "width": 2.7
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.905,
+       "width": 3.76
+      },
+      "MesoWest": {
+       "coverage_90": 0.945,
+       "width": 2.75
+      },
+      "CWOP": {
+       "coverage_90": 0.933,
+       "width": 2.52
+      }
+     },
+     "D2_35": {
+      "all": {
+       "coverage_90": 0.915,
+       "width": 0.72
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.658,
+       "width": 1.07
+      },
+      "MesoWest": {
+       "coverage_90": 0.913,
+       "width": 0.7
+      },
+      "CWOP": {
+       "coverage_90": 0.92,
+       "width": 0.89
+      }
+     },
+     "E32": {
+      "all": {
+       "brier": 0.0535,
+       "reliability": 0.0001,
+       "mean_p": 0.26,
+       "rate": 0.262
+      },
+      "hottest_tenth": {
+       "brier": 0.0431,
+       "reliability": 0.0003,
+       "mean_p": 0.813,
+       "rate": 0.813
+      },
+      "MesoWest": {
+       "brier": 0.0542,
+       "reliability": 0.0002,
+       "mean_p": 0.277,
+       "rate": 0.274
+      },
+      "CWOP": {
+       "brier": 0.0532,
+       "reliability": 0.0035,
+       "mean_p": 0.19,
+       "rate": 0.219
+      }
+     },
+     "E35": {
+      "all": {
+       "brier": 0.0244,
+       "reliability": 0.0002,
+       "mean_p": 0.09,
+       "rate": 0.092
+      },
+      "hottest_tenth": {
+       "brier": 0.0813,
+       "reliability": 0.0024,
+       "mean_p": 0.539,
+       "rate": 0.54
+      },
+      "MesoWest": {
+       "brier": 0.0242,
+       "reliability": 0.0001,
+       "mean_p": 0.096,
+       "rate": 0.096
+      },
+      "CWOP": {
+       "brier": 0.0275,
+       "reliability": 0.0014,
+       "mean_p": 0.068,
+       "rate": 0.077
+      }
+     }
+    },
+    "B_online": {
+     "D1": {
+      "all": {
+       "coverage_90": 0.888,
+       "width": 4.19
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.904,
+       "width": 4.02
+      },
+      "MesoWest": {
+       "coverage_90": 0.906,
+       "width": 4.19
+      },
+      "CWOP": {
+       "coverage_90": 0.835,
+       "width": 4.19
+      }
+     },
+     "D2": {
+      "all": {
+       "coverage_90": 0.979,
+       "width": 2.31
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.947,
+       "width": 4.11
+      },
+      "MesoWest": {
+       "coverage_90": 0.984,
+       "width": 2.46
+      },
+      "CWOP": {
+       "coverage_90": 0.952,
+       "width": 1.66
+      }
+     },
+     "D2_35": {
+      "all": {
+       "coverage_90": 0.991,
+       "width": 1.12
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.962,
+       "width": 3.79
+      },
+      "MesoWest": {
+       "coverage_90": 0.993,
+       "width": 1.2
+      },
+      "CWOP": {
+       "coverage_90": 0.979,
+       "width": 0.78
+      }
+     },
+     "E32": {
+      "all": {
+       "brier": 0.0448,
+       "reliability": 0.001,
+       "mean_p": 0.245,
+       "rate": 0.262
+      },
+      "hottest_tenth": {
+       "brier": 0.0373,
+       "reliability": 0.0011,
+       "mean_p": 0.794,
+       "rate": 0.813
+      },
+      "MesoWest": {
+       "brier": 0.0439,
+       "reliability": 0.0007,
+       "mean_p": 0.263,
+       "rate": 0.274
+      },
+      "CWOP": {
+       "brier": 0.0525,
+       "reliability": 0.0085,
+       "mean_p": 0.17,
+       "rate": 0.219
+      }
+     },
+     "E35": {
+      "all": {
+       "brier": 0.0212,
+       "reliability": 0.0013,
+       "mean_p": 0.081,
+       "rate": 0.092
+      },
+      "hottest_tenth": {
+       "brier": 0.0706,
+       "reliability": 0.004,
+       "mean_p": 0.494,
+       "rate": 0.54
+      },
+      "MesoWest": {
+       "brier": 0.0206,
+       "reliability": 0.0012,
+       "mean_p": 0.087,
+       "rate": 0.096
+      },
+      "CWOP": {
+       "brier": 0.0258,
+       "reliability": 0.003,
+       "mean_p": 0.056,
+       "rate": 0.077
+      }
+     }
+    },
+    "B_cond": {
+     "D1": {
+      "all": {
+       "coverage_90": 0.882,
+       "width": 4.19
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.882,
+       "width": 3.72
+      },
+      "MesoWest": {
+       "coverage_90": 0.898,
+       "width": 4.17
+      },
+      "CWOP": {
+       "coverage_90": 0.833,
+       "width": 4.27
+      }
+     },
+     "D2": {
+      "all": {
+       "coverage_90": 0.971,
+       "width": 2.09
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.939,
+       "width": 3.83
+      },
+      "MesoWest": {
+       "coverage_90": 0.976,
+       "width": 2.23
+      },
+      "CWOP": {
+       "coverage_90": 0.943,
+       "width": 1.49
+      }
+     },
+     "D2_35": {
+      "all": {
+       "coverage_90": 0.987,
+       "width": 1.01
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.946,
+       "width": 3.3
+      },
+      "MesoWest": {
+       "coverage_90": 0.989,
+       "width": 1.08
+      },
+      "CWOP": {
+       "coverage_90": 0.975,
+       "width": 0.71
+      }
+     },
+     "E32": {
+      "all": {
+       "brier": 0.0453,
+       "reliability": 0.0004,
+       "mean_p": 0.251,
+       "rate": 0.262
+      },
+      "hottest_tenth": {
+       "brier": 0.0381,
+       "reliability": 0.0018,
+       "mean_p": 0.796,
+       "rate": 0.813
+      },
+      "MesoWest": {
+       "brier": 0.0447,
+       "reliability": 0.0002,
+       "mean_p": 0.269,
+       "rate": 0.274
+      },
+      "CWOP": {
+       "brier": 0.0514,
+       "reliability": 0.0077,
+       "mean_p": 0.174,
+       "rate": 0.219
+      }
+     },
+     "E35": {
+      "all": {
+       "brier": 0.0202,
+       "reliability": 0.0003,
+       "mean_p": 0.087,
+       "rate": 0.092
+      },
+      "hottest_tenth": {
+       "brier": 0.068,
+       "reliability": 0.0015,
+       "mean_p": 0.514,
+       "rate": 0.54
+      },
+      "MesoWest": {
+       "brier": 0.0198,
+       "reliability": 0.0003,
+       "mean_p": 0.093,
+       "rate": 0.096
+      },
+      "CWOP": {
+       "brier": 0.0239,
+       "reliability": 0.002,
+       "mean_p": 0.06,
+       "rate": 0.077
+      }
+     }
+    },
+    "B_aci": {
+     "D1": {
+      "all": {
+       "coverage_90": 0.911,
+       "width": 4.6
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.943,
+       "width": 4.79
+      },
+      "MesoWest": {
+       "coverage_90": 0.926,
+       "width": 4.6
+      },
+      "CWOP": {
+       "coverage_90": 0.874,
+       "width": 4.58
+      }
+     },
+     "D2": {
+      "all": {
+       "coverage_90": 0.978,
+       "width": 2.33
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.945,
+       "width": 4.17
+      },
+      "MesoWest": {
+       "coverage_90": 0.983,
+       "width": 2.48
+      },
+      "CWOP": {
+       "coverage_90": 0.952,
+       "width": 1.66
+      }
+     },
+     "D2_35": {
+      "all": {
+       "coverage_90": 0.992,
+       "width": 1.14
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.965,
+       "width": 3.88
+      },
+      "MesoWest": {
+       "coverage_90": 0.993,
+       "width": 1.22
+      },
+      "CWOP": {
+       "coverage_90": 0.981,
+       "width": 0.8
+      }
+     },
+     "E32": {
+      "all": {
+       "brier": 0.0447,
+       "reliability": 0.0007,
+       "mean_p": 0.248,
+       "rate": 0.262
+      },
+      "hottest_tenth": {
+       "brier": 0.0385,
+       "reliability": 0.0022,
+       "mean_p": 0.787,
+       "rate": 0.813
+      },
+      "MesoWest": {
+       "brier": 0.044,
+       "reliability": 0.0006,
+       "mean_p": 0.266,
+       "rate": 0.274
+      },
+      "CWOP": {
+       "brier": 0.051,
+       "reliability": 0.0077,
+       "mean_p": 0.173,
+       "rate": 0.219
+      }
+     },
+     "E35": {
+      "all": {
+       "brier": 0.0211,
+       "reliability": 0.0013,
+       "mean_p": 0.082,
+       "rate": 0.092
+      },
+      "hottest_tenth": {
+       "brier": 0.071,
+       "reliability": 0.0056,
+       "mean_p": 0.49,
+       "rate": 0.54
+      },
+      "MesoWest": {
+       "brier": 0.0207,
+       "reliability": 0.0012,
+       "mean_p": 0.088,
+       "rate": 0.096
+      },
+      "CWOP": {
+       "brier": 0.0251,
+       "reliability": 0.0032,
+       "mean_p": 0.056,
+       "rate": 0.077
+      }
+     }
+    }
+   },
+   "differences": {
+    "B-A D2 (coverage)": {
+     "diff": 0.0515,
+     "ci95": [
+      0.0436,
+      0.0602
+     ]
+    },
+    "B-A E32 (Brier)": {
+     "diff": -0.0057,
+     "ci95": [
+      -0.0084,
+      -0.0032
+     ]
+    },
+    "C-B D2 (coverage)": {
+     "diff": -0.0361,
+     "ci95": [
+      -0.0431,
+      -0.0289
+     ]
+    },
+    "C-B D1 (coverage)": {
+     "diff": 0.0223,
+     "ci95": [
+      0.0127,
+      0.0323
+     ]
+    },
+    "C-B E32 (Brier)": {
+     "diff": 0.0088,
+     "ci95": [
+      0.0065,
+      0.0109
+     ]
+    },
+    "B-A D1 (coverage)": {
+     "diff": 0.2697,
+     "ci95": [
+      0.23,
+      0.3064
+     ]
+    },
+    "C_net-C D1 (coverage)": {
+     "diff": -0.0168,
+     "ci95": [
+      -0.0279,
+      -0.0037
+     ]
+    },
+    "B_aci-B D1 (coverage)": {
+     "diff": 0.0235,
+     "ci95": [
+      0.019,
+      0.0291
+     ]
+    },
+    "B_aci-B D2 (coverage)": {
+     "diff": -0.0009,
+     "ci95": [
+      -0.0018,
+      -0.0001
+     ]
+    },
+    "B_aci-B D2_35 (coverage)": {
+     "diff": 0.0001,
+     "ci95": [
+      -0.0004,
+      0.0005
+     ]
+    },
+    "B_cond-B D1 (coverage)": {
+     "diff": -0.006,
+     "ci95": [
+      -0.012,
+      0.0007
+     ]
+    },
+    "B_cond-B D2 (coverage)": {
+     "diff": -0.0083,
+     "ci95": [
+      -0.0102,
+      -0.0067
+     ]
+    },
+    "B_cond-B D2_35 (coverage)": {
+     "diff": -0.0043,
+     "ci95": [
+      -0.0055,
+      -0.003
+     ]
+    },
+    "B_cond-B E32 (Brier)": {
+     "diff": 0.0006,
+     "ci95": [
+      0.0001,
+      0.001
+     ]
+    },
+    "B_online-B D1 (coverage)": {
+     "diff": 0.0006,
+     "ci95": [
+      -0.0024,
+      0.004
+     ]
+    },
+    "B_online-B D2 (coverage)": {
+     "diff": -0.0005,
+     "ci95": [
+      -0.0013,
+      0.0004
+     ]
+    },
+    "B_online-B D2_35 (coverage)": {
+     "diff": -0.0006,
+     "ci95": [
+      -0.0012,
+      0.0001
+     ]
+    },
+    "B_online-B E32 (Brier)": {
+     "diff": 0.0001,
+     "ci95": [
+      -0.0003,
+      0.0007
+     ]
+    }
+   },
+   "ci": {
+    "all": {
+     "A D1 (coverage)": {
+      "est": 0.6178,
+      "ci95_station": [
+       0.5663,
+       0.6632
+      ],
+      "ci95_two_way": [
+       0.5527,
+       0.685
+      ]
+     },
+     "B D1 (coverage)": {
+      "est": 0.8875,
+      "ci95_station": [
+       0.8629,
+       0.9083
+      ],
+      "ci95_two_way": [
+       0.8604,
+       0.9143
+      ]
+     },
+     "B_aci D1 (coverage)": {
+      "est": 0.911,
+      "ci95_station": [
+       0.8899,
+       0.9291
+      ],
+      "ci95_two_way": [
+       0.8876,
+       0.9342
+      ]
+     },
+     "B_online D1 (coverage)": {
+      "est": 0.8881,
+      "ci95_station": [
+       0.8647,
+       0.9087
+      ],
+      "ci95_two_way": [
+       0.8629,
+       0.9137
+      ]
+     },
+     "C D1 (coverage)": {
+      "est": 0.9098,
+      "ci95_station": [
+       0.8886,
+       0.9309
+      ],
+      "ci95_two_way": [
+       0.8867,
+       0.9333
+      ]
+     },
+     "B D2 (coverage)": {
+      "est": 0.9793,
+      "ci95_station": [
+       0.9734,
+       0.9851
+      ],
+      "ci95_two_way": [
+       0.9708,
+       0.9875
+      ]
+     },
+     "C D2 (coverage)": {
+      "est": 0.9433,
+      "ci95_station": [
+       0.935,
+       0.9518
+      ],
+      "ci95_two_way": [
+       0.9252,
+       0.9601
+      ]
+     },
+     "B_aci D2 (coverage)": {
+      "est": 0.9784,
+      "ci95_station": [
+       0.9723,
+       0.9843
+      ],
+      "ci95_two_way": [
+       0.9692,
+       0.9869
+      ]
+     },
+     "B D2_35 (coverage)": {
+      "est": 0.9915,
+      "ci95_station": [
+       0.9883,
+       0.9945
+      ],
+      "ci95_two_way": [
+       0.9858,
+       0.9962
+      ]
+     },
+     "C D2_35 (coverage)": {
+      "est": 0.9118,
+      "ci95_station": [
+       0.894,
+       0.9312
+      ],
+      "ci95_two_way": [
+       0.8663,
+       0.9549
+      ]
+     },
+     "B_aci D2_35 (coverage)": {
+      "est": 0.9916,
+      "ci95_station": [
+       0.9885,
+       0.9944
+      ],
+      "ci95_two_way": [
+       0.9856,
+       0.9964
+      ]
+     },
+     "B-A D1 (coverage)": {
+      "est": 0.2697,
+      "ci95_station": [
+       0.2307,
+       0.31
+      ],
+      "ci95_two_way": [
+       0.2168,
+       0.32
+      ]
+     },
+     "B-A D2 (coverage)": {
+      "est": 0.0515,
+      "ci95_station": [
+       0.0442,
+       0.059
+      ],
+      "ci95_two_way": [
+       0.0355,
+       0.0695
+      ]
+     },
+     "B-A D2_35 (coverage)": {
+      "est": 0.02,
+      "ci95_station": [
+       0.0168,
+       0.0232
+      ],
+      "ci95_two_way": [
+       0.01,
+       0.0303
+      ]
+     },
+     "C-B D1 (coverage)": {
+      "est": 0.0223,
+      "ci95_station": [
+       0.0118,
+       0.0328
+      ],
+      "ci95_two_way": [
+       0.0091,
+       0.0359
+      ]
+     },
+     "C-B D2 (coverage)": {
+      "est": -0.0361,
+      "ci95_station": [
+       -0.0434,
+       -0.0294
+      ],
+      "ci95_two_way": [
+       -0.0505,
+       -0.0239
+      ]
+     },
+     "C-B D2_35 (coverage)": {
+      "est": -0.0797,
+      "ci95_station": [
+       -0.0964,
+       -0.0613
+      ],
+      "ci95_two_way": [
+       -0.1199,
+       -0.0406
+      ]
+     },
+     "C-B E32 (Brier)": {
+      "est": 0.0088,
+      "ci95_station": [
+       0.0069,
+       0.0108
+      ],
+      "ci95_two_way": [
+       0.0048,
+       0.0133
+      ]
+     },
+     "C-B E35 (Brier)": {
+      "est": 0.0033,
+      "ci95_station": [
+       0.002,
+       0.0047
+      ],
+      "ci95_two_way": [
+       0.001,
+       0.0061
+      ]
+     },
+     "B-A E32 (Brier)": {
+      "est": -0.0057,
+      "ci95_station": [
+       -0.0084,
+       -0.0028
+      ],
+      "ci95_two_way": [
+       -0.0095,
+       -0.002
+      ]
+     },
+     "B_aci-B D1 (coverage)": {
+      "est": 0.0235,
+      "ci95_station": [
+       0.0192,
+       0.0286
+      ],
+      "ci95_two_way": [
+       0.0169,
+       0.031
+      ]
+     },
+     "B_aci-B D2 (coverage)": {
+      "est": -0.0009,
+      "ci95_station": [
+       -0.0019,
+       0.0
+      ],
+      "ci95_two_way": [
+       -0.0024,
+       0.0005
+      ]
+     },
+     "B_aci-B D2_35 (coverage)": {
+      "est": 0.0001,
+      "ci95_station": [
+       -0.0005,
+       0.0006
+      ],
+      "ci95_two_way": [
+       -0.0007,
+       0.0009
+      ]
+     },
+     "B_online-B D1 (coverage)": {
+      "est": 0.0006,
+      "ci95_station": [
+       -0.0025,
+       0.004
+      ],
+      "ci95_two_way": [
+       -0.0101,
+       0.0111
+      ]
+     },
+     "B_online-B D2_35 (coverage)": {
+      "est": -0.0006,
+      "ci95_station": [
+       -0.0013,
+       0.0001
+      ],
+      "ci95_two_way": [
+       -0.0019,
+       0.0007
+      ]
+     }
+    },
+    "hottest_tenth": {
+     "A D1 (coverage)": {
+      "est": 0.7711,
+      "ci95_station": [
+       0.7245,
+       0.8077
+      ],
+      "ci95_two_way": [
+       0.6535,
+       0.8336
+      ]
+     },
+     "B D1 (coverage)": {
+      "est": 0.9194,
+      "ci95_station": [
+       0.8982,
+       0.939
+      ],
+      "ci95_two_way": [
+       0.8895,
+       0.9488
+      ]
+     },
+     "B_aci D1 (coverage)": {
+      "est": 0.9431,
+      "ci95_station": [
+       0.9266,
+       0.9598
+      ],
+      "ci95_two_way": [
+       0.9132,
+       0.9631
+      ]
+     },
+     "B_online D1 (coverage)": {
+      "est": 0.9044,
+      "ci95_station": [
+       0.8827,
+       0.9246
+      ],
+      "ci95_two_way": [
+       0.8735,
+       0.9374
+      ]
+     },
+     "C D1 (coverage)": {
+      "est": 0.9152,
+      "ci95_station": [
+       0.8956,
+       0.9352
+      ],
+      "ci95_two_way": [
+       0.8817,
+       0.9541
+      ]
+     },
+     "B D2 (coverage)": {
+      "est": 0.9488,
+      "ci95_station": [
+       0.9368,
+       0.9608
+      ],
+      "ci95_two_way": [
+       0.9306,
+       0.98
+      ]
+     },
+     "C D2 (coverage)": {
+      "est": 0.9053,
+      "ci95_station": [
+       0.89,
+       0.9211
+      ],
+      "ci95_two_way": [
+       0.8866,
+       0.9565
+      ]
+     },
+     "B_aci D2 (coverage)": {
+      "est": 0.9446,
+      "ci95_station": [
+       0.932,
+       0.9563
+      ],
+      "ci95_two_way": [
+       0.9258,
+       0.9752
+      ]
+     },
+     "B D2_35 (coverage)": {
+      "est": 0.9658,
+      "ci95_station": [
+       0.9567,
+       0.9752
+      ],
+      "ci95_two_way": [
+       0.9516,
+       0.9887
+      ]
+     },
+     "C D2_35 (coverage)": {
+      "est": 0.648,
+      "ci95_station": [
+       0.6017,
+       0.7034
+      ],
+      "ci95_two_way": [
+       0.5928,
+       0.7255
+      ]
+     },
+     "B_aci D2_35 (coverage)": {
+      "est": 0.9649,
+      "ci95_station": [
+       0.956,
+       0.9741
+      ],
+      "ci95_two_way": [
+       0.9498,
+       0.9883
+      ]
+     },
+     "B-A D1 (coverage)": {
+      "est": 0.1483,
+      "ci95_station": [
+       0.1162,
+       0.1889
+      ],
+      "ci95_two_way": [
+       0.1049,
+       0.2425
+      ]
+     },
+     "B-A D2 (coverage)": {
+      "est": 0.0749,
+      "ci95_station": [
+       0.0652,
+       0.0852
+      ],
+      "ci95_two_way": [
+       0.0467,
+       0.0918
+      ]
+     },
+     "B-A D2_35 (coverage)": {
+      "est": 0.0848,
+      "ci95_station": [
+       0.0709,
+       0.0966
+      ],
+      "ci95_two_way": [
+       0.0632,
+       0.1104
+      ]
+     },
+     "C-B D1 (coverage)": {
+      "est": -0.0042,
+      "ci95_station": [
+       -0.0139,
+       0.0056
+      ],
+      "ci95_two_way": [
+       -0.0208,
+       0.0155
+      ]
+     },
+     "C-B D2 (coverage)": {
+      "est": -0.0434,
+      "ci95_station": [
+       -0.0525,
+       -0.0341
+      ],
+      "ci95_two_way": [
+       -0.067,
+       -0.0195
+      ]
+     },
+     "C-B D2_35 (coverage)": {
+      "est": -0.3179,
+      "ci95_station": [
+       -0.3604,
+       -0.2685
+      ],
+      "ci95_two_way": [
+       -0.3632,
+       -0.2522
+      ]
+     },
+     "C-B E32 (Brier)": {
+      "est": 0.0046,
+      "ci95_station": [
+       0.0012,
+       0.0081
+      ],
+      "ci95_two_way": [
+       -0.0019,
+       0.0126
+      ]
+     },
+     "C-B E35 (Brier)": {
+      "est": 0.0103,
+      "ci95_station": [
+       0.0013,
+       0.0195
+      ],
+      "ci95_two_way": [
+       -0.0083,
+       0.0251
+      ]
+     },
+     "B-A E32 (Brier)": {
+      "est": -0.0037,
+      "ci95_station": [
+       -0.0054,
+       -0.0019
+      ],
+      "ci95_two_way": [
+       -0.0124,
+       0.0009
+      ]
+     },
+     "B_aci-B D1 (coverage)": {
+      "est": 0.0237,
+      "ci95_station": [
+       0.0167,
+       0.0312
+      ],
+      "ci95_two_way": [
+       0.0,
+       0.0354
+      ]
+     },
+     "B_aci-B D2 (coverage)": {
+      "est": -0.0042,
+      "ci95_station": [
+       -0.0091,
+       0.0
+      ],
+      "ci95_two_way": [
+       -0.0131,
+       0.002
+      ]
+     },
+     "B_aci-B D2_35 (coverage)": {
+      "est": -0.0009,
+      "ci95_station": [
+       -0.0046,
+       0.0027
+      ],
+      "ci95_two_way": [
+       -0.0047,
+       0.0058
+      ]
+     },
+     "B_online-B D1 (coverage)": {
+      "est": -0.015,
+      "ci95_station": [
+       -0.0224,
+       -0.0083
+      ],
+      "ci95_two_way": [
+       -0.0418,
+       0.0027
+      ]
+     },
+     "B_online-B D2_35 (coverage)": {
+      "est": -0.0039,
+      "ci95_station": [
+       -0.0082,
+       0.0004
+      ],
+      "ci95_two_way": [
+       -0.0232,
+       0.0037
+      ]
+     }
+    },
+    "n_station_blocks": 138,
+    "n_week_blocks": 18
+   }
+  },
+  "P2": {
+   "station_days": 7998,
+   "test_stations": 319,
+   "hourly_coverage_90": 0.878,
+   "hourly_coverage_90_hottest_tenth": 0.832,
+   "base_rate": {
+    "E32": 0.367,
+    "E35": 0.202
+   },
+   "methods": {
+    "A": {
+     "D1": {
+      "all": {
+       "coverage_90": 0.776,
+       "width": 3.73
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.806,
+       "width": 3.76
+      },
+      "MesoWest": {
+       "coverage_90": 0.775,
+       "width": 3.73
+      },
+      "CWOP": {
+       "coverage_90": 0.824,
+       "width": 3.74
+      }
+     },
+     "D2": {
+      "all": {
+       "coverage_90": 0.93,
+       "width": 1.58
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.87,
+       "width": 2.9
+      },
+      "MesoWest": {
+       "coverage_90": 0.935,
+       "width": 1.62
+      },
+      "CWOP": {
+       "coverage_90": 0.903,
+       "width": 1.42
+      }
+     },
+     "D2_35": {
+      "all": {
+       "coverage_90": 0.951,
+       "width": 1.11
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.878,
+       "width": 2.58
+      },
+      "MesoWest": {
+       "coverage_90": 0.95,
+       "width": 1.14
+      },
+      "CWOP": {
+       "coverage_90": 0.951,
+       "width": 0.95
+      }
+     },
+     "E32": {
+      "all": {
+       "brier": 0.0447,
+       "reliability": 0.01,
+       "mean_p": 0.316,
+       "rate": 0.367
+      },
+      "hottest_tenth": {
+       "brier": 0.0471,
+       "reliability": 0.0087,
+       "mean_p": 0.77,
+       "rate": 0.819
+      },
+      "MesoWest": {
+       "brier": 0.0438,
+       "reliability": 0.0103,
+       "mean_p": 0.329,
+       "rate": 0.379
+      },
+      "CWOP": {
+       "brier": 0.0534,
+       "reliability": 0.0099,
+       "mean_p": 0.264,
+       "rate": 0.32
+      }
+     },
+     "E35": {
+      "all": {
+       "brier": 0.0396,
+       "reliability": 0.009,
+       "mean_p": 0.155,
+       "rate": 0.202
+      },
+      "hottest_tenth": {
+       "brier": 0.0909,
+       "reliability": 0.0206,
+       "mean_p": 0.433,
+       "rate": 0.537
+      },
+      "MesoWest": {
+       "brier": 0.04,
+       "reliability": 0.0102,
+       "mean_p": 0.162,
+       "rate": 0.211
+      },
+      "CWOP": {
+       "brier": 0.041,
+       "reliability": 0.0042,
+       "mean_p": 0.127,
+       "rate": 0.16
+      }
+     }
+    },
+    "B": {
+     "D1": {
+      "all": {
+       "coverage_90": 0.926,
+       "width": 4.3
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.925,
+       "width": 4.29
+      },
+      "MesoWest": {
+       "coverage_90": 0.948,
+       "width": 4.3
+      },
+      "CWOP": {
+       "coverage_90": 0.831,
+       "width": 4.3
+      }
+     },
+     "D2": {
+      "all": {
+       "coverage_90": 0.974,
+       "width": 2.33
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.946,
+       "width": 4.34
+      },
+      "MesoWest": {
+       "coverage_90": 0.977,
+       "width": 2.4
+      },
+      "CWOP": {
+       "coverage_90": 0.951,
+       "width": 2.06
+      }
+     },
+     "D2_35": {
+      "all": {
+       "coverage_90": 0.984,
+       "width": 1.65
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.962,
+       "width": 3.99
+      },
+      "MesoWest": {
+       "coverage_90": 0.985,
+       "width": 1.71
+      },
+      "CWOP": {
+       "coverage_90": 0.979,
+       "width": 1.38
+      }
+     },
+     "E32": {
+      "all": {
+       "brier": 0.0363,
+       "reliability": 0.0047,
+       "mean_p": 0.335,
+       "rate": 0.367
+      },
+      "hottest_tenth": {
+       "brier": 0.0415,
+       "reliability": 0.0036,
+       "mean_p": 0.784,
+       "rate": 0.819
+      },
+      "MesoWest": {
+       "brier": 0.0353,
+       "reliability": 0.0048,
+       "mean_p": 0.348,
+       "rate": 0.379
+      },
+      "CWOP": {
+       "brier": 0.0445,
+       "reliability": 0.0063,
+       "mean_p": 0.281,
+       "rate": 0.32
+      }
+     },
+     "E35": {
+      "all": {
+       "brier": 0.0321,
+       "reliability": 0.004,
+       "mean_p": 0.173,
+       "rate": 0.202
+      },
+      "hottest_tenth": {
+       "brier": 0.0754,
+       "reliability": 0.0082,
+       "mean_p": 0.473,
+       "rate": 0.537
+      },
+      "MesoWest": {
+       "brier": 0.032,
+       "reliability": 0.0047,
+       "mean_p": 0.181,
+       "rate": 0.211
+      },
+      "CWOP": {
+       "brier": 0.0361,
+       "reliability": 0.0022,
+       "mean_p": 0.142,
+       "rate": 0.16
+      }
+     }
+    },
+    "C": {
+     "D1": {
+      "all": {
+       "coverage_90": 0.929,
+       "width": 4.35
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.917,
+       "width": 4.35
+      },
+      "MesoWest": {
+       "coverage_90": 0.958,
+       "width": 4.35
+      },
+      "CWOP": {
+       "coverage_90": 0.79,
+       "width": 4.37
+      }
+     },
+     "D2": {
+      "all": {
+       "coverage_90": 0.945,
+       "width": 2.83
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.9,
+       "width": 3.77
+      },
+      "MesoWest": {
+       "coverage_90": 0.947,
+       "width": 2.86
+      },
+      "CWOP": {
+       "coverage_90": 0.937,
+       "width": 2.73
+      }
+     },
+     "D2_35": {
+      "all": {
+       "coverage_90": 0.833,
+       "width": 0.49
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.58,
+       "width": 0.67
+      },
+      "MesoWest": {
+       "coverage_90": 0.834,
+       "width": 0.53
+      },
+      "CWOP": {
+       "coverage_90": 0.809,
+       "width": 0.32
+      }
+     },
+     "E32": {
+      "all": {
+       "brier": 0.0381,
+       "reliability": 0.0007,
+       "mean_p": 0.353,
+       "rate": 0.367
+      },
+      "hottest_tenth": {
+       "brier": 0.0447,
+       "reliability": 0.0005,
+       "mean_p": 0.816,
+       "rate": 0.819
+      },
+      "MesoWest": {
+       "brier": 0.0371,
+       "reliability": 0.0009,
+       "mean_p": 0.365,
+       "rate": 0.379
+      },
+      "CWOP": {
+       "brier": 0.0468,
+       "reliability": 0.0015,
+       "mean_p": 0.307,
+       "rate": 0.32
+      }
+     },
+     "E35": {
+      "all": {
+       "brier": 0.037,
+       "reliability": 0.001,
+       "mean_p": 0.188,
+       "rate": 0.202
+      },
+      "hottest_tenth": {
+       "brier": 0.0886,
+       "reliability": 0.0016,
+       "mean_p": 0.514,
+       "rate": 0.537
+      },
+      "MesoWest": {
+       "brier": 0.0356,
+       "reliability": 0.0015,
+       "mean_p": 0.194,
+       "rate": 0.211
+      },
+      "CWOP": {
+       "brier": 0.0492,
+       "reliability": 0.0037,
+       "mean_p": 0.165,
+       "rate": 0.16
+      }
+     }
+    },
+    "C_net": {
+     "D1": {
+      "all": {
+       "coverage_90": 0.928,
+       "width": 4.06
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.91,
+       "width": 4.03
+      },
+      "MesoWest": {
+       "coverage_90": 0.932,
+       "width": 3.73
+      },
+      "CWOP": {
+       "coverage_90": 0.929,
+       "width": 5.81
+      }
+     },
+     "D2": {
+      "all": {
+       "coverage_90": 0.941,
+       "width": 2.78
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.894,
+       "width": 3.72
+      },
+      "MesoWest": {
+       "coverage_90": 0.947,
+       "width": 2.86
+      },
+      "CWOP": {
+       "coverage_90": 0.909,
+       "width": 2.42
+      }
+     },
+     "D2_35": {
+      "all": {
+       "coverage_90": 0.837,
+       "width": 0.54
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.589,
+       "width": 0.72
+      },
+      "MesoWest": {
+       "coverage_90": 0.834,
+       "width": 0.53
+      },
+      "CWOP": {
+       "coverage_90": 0.838,
+       "width": 0.64
+      }
+     },
+     "E32": {
+      "all": {
+       "brier": 0.0381,
+       "reliability": 0.0007,
+       "mean_p": 0.353,
+       "rate": 0.367
+      },
+      "hottest_tenth": {
+       "brier": 0.0447,
+       "reliability": 0.0005,
+       "mean_p": 0.816,
+       "rate": 0.819
+      },
+      "MesoWest": {
+       "brier": 0.0371,
+       "reliability": 0.0009,
+       "mean_p": 0.365,
+       "rate": 0.379
+      },
+      "CWOP": {
+       "brier": 0.0468,
+       "reliability": 0.0015,
+       "mean_p": 0.307,
+       "rate": 0.32
+      }
+     },
+     "E35": {
+      "all": {
+       "brier": 0.037,
+       "reliability": 0.001,
+       "mean_p": 0.188,
+       "rate": 0.202
+      },
+      "hottest_tenth": {
+       "brier": 0.0886,
+       "reliability": 0.0016,
+       "mean_p": 0.514,
+       "rate": 0.537
+      },
+      "MesoWest": {
+       "brier": 0.0356,
+       "reliability": 0.0015,
+       "mean_p": 0.194,
+       "rate": 0.211
+      },
+      "CWOP": {
+       "brier": 0.0492,
+       "reliability": 0.0037,
+       "mean_p": 0.165,
+       "rate": 0.16
+      }
+     }
+    },
+    "B_online": {
+     "D1": {
+      "all": {
+       "coverage_90": 0.897,
+       "width": 3.99
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.913,
+       "width": 4.19
+      },
+      "MesoWest": {
+       "coverage_90": 0.917,
+       "width": 4.0
+      },
+      "CWOP": {
+       "coverage_90": 0.819,
+       "width": 3.98
+      }
+     },
+     "D2": {
+      "all": {
+       "coverage_90": 0.974,
+       "width": 2.38
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.949,
+       "width": 4.69
+      },
+      "MesoWest": {
+       "coverage_90": 0.978,
+       "width": 2.45
+      },
+      "CWOP": {
+       "coverage_90": 0.952,
+       "width": 2.11
+      }
+     },
+     "D2_35": {
+      "all": {
+       "coverage_90": 0.985,
+       "width": 1.65
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.964,
+       "width": 4.07
+      },
+      "MesoWest": {
+       "coverage_90": 0.986,
+       "width": 1.72
+      },
+      "CWOP": {
+       "coverage_90": 0.975,
+       "width": 1.36
+      }
+     },
+     "E32": {
+      "all": {
+       "brier": 0.0321,
+       "reliability": 0.001,
+       "mean_p": 0.349,
+       "rate": 0.367
+      },
+      "hottest_tenth": {
+       "brier": 0.0397,
+       "reliability": 0.0015,
+       "mean_p": 0.792,
+       "rate": 0.819
+      },
+      "MesoWest": {
+       "brier": 0.031,
+       "reliability": 0.001,
+       "mean_p": 0.362,
+       "rate": 0.379
+      },
+      "CWOP": {
+       "brier": 0.0402,
+       "reliability": 0.0026,
+       "mean_p": 0.291,
+       "rate": 0.32
+      }
+     },
+     "E35": {
+      "all": {
+       "brier": 0.0299,
+       "reliability": 0.0028,
+       "mean_p": 0.179,
+       "rate": 0.202
+      },
+      "hottest_tenth": {
+       "brier": 0.0731,
+       "reliability": 0.0069,
+       "mean_p": 0.481,
+       "rate": 0.537
+      },
+      "MesoWest": {
+       "brier": 0.0295,
+       "reliability": 0.0033,
+       "mean_p": 0.186,
+       "rate": 0.211
+      },
+      "CWOP": {
+       "brier": 0.035,
+       "reliability": 0.0027,
+       "mean_p": 0.148,
+       "rate": 0.16
+      }
+     }
+    },
+    "B_cond": {
+     "D1": {
+      "all": {
+       "coverage_90": 0.913,
+       "width": 4.23
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.884,
+       "width": 3.6
+      },
+      "MesoWest": {
+       "coverage_90": 0.934,
+       "width": 4.22
+      },
+      "CWOP": {
+       "coverage_90": 0.822,
+       "width": 4.29
+      }
+     },
+     "D2": {
+      "all": {
+       "coverage_90": 0.963,
+       "width": 2.06
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.922,
+       "width": 3.78
+      },
+      "MesoWest": {
+       "coverage_90": 0.966,
+       "width": 2.11
+      },
+      "CWOP": {
+       "coverage_90": 0.944,
+       "width": 1.82
+      }
+     },
+     "D2_35": {
+      "all": {
+       "coverage_90": 0.974,
+       "width": 1.36
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.935,
+       "width": 3.23
+      },
+      "MesoWest": {
+       "coverage_90": 0.974,
+       "width": 1.41
+      },
+      "CWOP": {
+       "coverage_90": 0.972,
+       "width": 1.18
+      }
+     },
+     "E32": {
+      "all": {
+       "brier": 0.0353,
+       "reliability": 0.0036,
+       "mean_p": 0.341,
+       "rate": 0.367
+      },
+      "hottest_tenth": {
+       "brier": 0.0404,
+       "reliability": 0.0026,
+       "mean_p": 0.797,
+       "rate": 0.819
+      },
+      "MesoWest": {
+       "brier": 0.0343,
+       "reliability": 0.0035,
+       "mean_p": 0.354,
+       "rate": 0.379
+      },
+      "CWOP": {
+       "brier": 0.0436,
+       "reliability": 0.0059,
+       "mean_p": 0.285,
+       "rate": 0.32
+      }
+     },
+     "E35": {
+      "all": {
+       "brier": 0.0295,
+       "reliability": 0.0014,
+       "mean_p": 0.184,
+       "rate": 0.202
+      },
+      "hottest_tenth": {
+       "brier": 0.0698,
+       "reliability": 0.0025,
+       "mean_p": 0.502,
+       "rate": 0.537
+      },
+      "MesoWest": {
+       "brier": 0.0293,
+       "reliability": 0.0018,
+       "mean_p": 0.192,
+       "rate": 0.211
+      },
+      "CWOP": {
+       "brier": 0.0339,
+       "reliability": 0.0018,
+       "mean_p": 0.15,
+       "rate": 0.16
+      }
+     }
+    },
+    "B_aci": {
+     "D1": {
+      "all": {
+       "coverage_90": 0.93,
+       "width": 4.39
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.925,
+       "width": 4.31
+      },
+      "MesoWest": {
+       "coverage_90": 0.952,
+       "width": 4.39
+      },
+      "CWOP": {
+       "coverage_90": 0.839,
+       "width": 4.38
+      }
+     },
+     "D2": {
+      "all": {
+       "coverage_90": 0.973,
+       "width": 2.34
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.943,
+       "width": 4.35
+      },
+      "MesoWest": {
+       "coverage_90": 0.977,
+       "width": 2.41
+      },
+      "CWOP": {
+       "coverage_90": 0.948,
+       "width": 2.04
+      }
+     },
+     "D2_35": {
+      "all": {
+       "coverage_90": 0.985,
+       "width": 1.65
+      },
+      "hottest_tenth": {
+       "coverage_90": 0.964,
+       "width": 3.98
+      },
+      "MesoWest": {
+       "coverage_90": 0.986,
+       "width": 1.71
+      },
+      "CWOP": {
+       "coverage_90": 0.981,
+       "width": 1.37
+      }
+     },
+     "E32": {
+      "all": {
+       "brier": 0.0363,
+       "reliability": 0.0047,
+       "mean_p": 0.335,
+       "rate": 0.367
+      },
+      "hottest_tenth": {
+       "brier": 0.0415,
+       "reliability": 0.0036,
+       "mean_p": 0.784,
+       "rate": 0.819
+      },
+      "MesoWest": {
+       "brier": 0.0353,
+       "reliability": 0.0048,
+       "mean_p": 0.348,
+       "rate": 0.379
+      },
+      "CWOP": {
+       "brier": 0.0445,
+       "reliability": 0.0063,
+       "mean_p": 0.281,
+       "rate": 0.32
+      }
+     },
+     "E35": {
+      "all": {
+       "brier": 0.0321,
+       "reliability": 0.004,
+       "mean_p": 0.173,
+       "rate": 0.202
+      },
+      "hottest_tenth": {
+       "brier": 0.0754,
+       "reliability": 0.0082,
+       "mean_p": 0.473,
+       "rate": 0.537
+      },
+      "MesoWest": {
+       "brier": 0.032,
+       "reliability": 0.0047,
+       "mean_p": 0.181,
+       "rate": 0.211
+      },
+      "CWOP": {
+       "brier": 0.0361,
+       "reliability": 0.0022,
+       "mean_p": 0.142,
+       "rate": 0.16
+      }
+     }
+    }
+   },
+   "differences": {
+    "B-A D2 (coverage)": {
+     "diff": 0.0434,
+     "ci95": [
+      0.0371,
+      0.0496
+     ]
+    },
+    "B-A E32 (Brier)": {
+     "diff": -0.0084,
+     "ci95": [
+      -0.0102,
+      -0.0064
+     ]
+    },
+    "C-B D2 (coverage)": {
+     "diff": -0.0288,
+     "ci95": [
+      -0.0346,
+      -0.023
+     ]
+    },
+    "C-B D1 (coverage)": {
+     "diff": 0.0029,
+     "ci95": [
+      -0.005,
+      0.0115
+     ]
+    },
+    "C-B E32 (Brier)": {
+     "diff": 0.0018,
+     "ci95": [
+      -0.0005,
+      0.0043
+     ]
+    },
+    "B-A D1 (coverage)": {
+     "diff": 0.1498,
+     "ci95": [
+      0.1126,
+      0.187
+     ]
+    },
+    "C_net-C D1 (coverage)": {
+     "diff": -0.0014,
+     "ci95": [
+      -0.013,
+      0.0112
+     ]
+    },
+    "B_aci-B D1 (coverage)": {
+     "diff": 0.0039,
+     "ci95": [
+      0.0008,
+      0.007
+     ]
+    },
+    "B_aci-B D2 (coverage)": {
+     "diff": -0.0009,
+     "ci95": [
+      -0.0027,
+      0.0008
+     ]
+    },
+    "B_aci-B D2_35 (coverage)": {
+     "diff": 0.001,
+     "ci95": [
+      -0.0003,
+      0.0022
+     ]
+    },
+    "B_cond-B D1 (coverage)": {
+     "diff": -0.0129,
+     "ci95": [
+      -0.0184,
+      -0.0071
+     ]
+    },
+    "B_cond-B D2 (coverage)": {
+     "diff": -0.0104,
+     "ci95": [
+      -0.0136,
+      -0.0074
+     ]
+    },
+    "B_cond-B D2_35 (coverage)": {
+     "diff": -0.0105,
+     "ci95": [
+      -0.0136,
+      -0.0076
+     ]
+    },
+    "B_cond-B E32 (Brier)": {
+     "diff": -0.001,
+     "ci95": [
+      -0.0014,
+      -0.0005
+     ]
+    },
+    "B_online-B D1 (coverage)": {
+     "diff": -0.029,
+     "ci95": [
+      -0.0374,
+      -0.0215
+     ]
+    },
+    "B_online-B D2 (coverage)": {
+     "diff": 0.0009,
+     "ci95": [
+      -0.0026,
+      0.0039
+     ]
+    },
+    "B_online-B D2_35 (coverage)": {
+     "diff": 0.0006,
+     "ci95": [
+      -0.0013,
+      0.0026
+     ]
+    },
+    "B_online-B E32 (Brier)": {
+     "diff": -0.0042,
+     "ci95": [
+      -0.006,
+      -0.0022
+     ]
+    }
+   },
+   "ci": {
+    "all": {
+     "A D1 (coverage)": {
+      "est": 0.7763,
+      "ci95_station": [
+       0.7268,
+       0.8177
+      ],
+      "ci95_two_way": [
+       0.7154,
+       0.8314
+      ]
+     },
+     "B D1 (coverage)": {
+      "est": 0.9261,
+      "ci95_station": [
+       0.9064,
+       0.9453
+      ],
+      "ci95_two_way": [
+       0.8939,
+       0.9533
+      ]
+     },
+     "B_aci D1 (coverage)": {
+      "est": 0.93,
+      "ci95_station": [
+       0.9108,
+       0.9488
+      ],
+      "ci95_two_way": [
+       0.8983,
+       0.9573
+      ]
+     },
+     "B_online D1 (coverage)": {
+      "est": 0.8971,
+      "ci95_station": [
+       0.8738,
+       0.9196
+      ],
+      "ci95_two_way": [
+       0.8588,
+       0.9301
+      ]
+     },
+     "C D1 (coverage)": {
+      "est": 0.929,
+      "ci95_station": [
+       0.9092,
+       0.9471
+      ],
+      "ci95_two_way": [
+       0.9011,
+       0.9532
+      ]
+     },
+     "B D2 (coverage)": {
+      "est": 0.9736,
+      "ci95_station": [
+       0.9667,
+       0.9801
+      ],
+      "ci95_two_way": [
+       0.9498,
+       0.9911
+      ]
+     },
+     "C D2 (coverage)": {
+      "est": 0.9449,
+      "ci95_station": [
+       0.9366,
+       0.9525
+      ],
+      "ci95_two_way": [
+       0.9108,
+       0.9766
+      ]
+     },
+     "B_aci D2 (coverage)": {
+      "est": 0.9727,
+      "ci95_station": [
+       0.9657,
+       0.9799
+      ],
+      "ci95_two_way": [
+       0.95,
+       0.9906
+      ]
+     },
+     "B D2_35 (coverage)": {
+      "est": 0.9844,
+      "ci95_station": [
+       0.9787,
+       0.9889
+      ],
+      "ci95_two_way": [
+       0.9636,
+       0.9967
+      ]
+     },
+     "C D2_35 (coverage)": {
+      "est": 0.8327,
+      "ci95_station": [
+       0.8125,
+       0.8531
+      ],
+      "ci95_two_way": [
+       0.667,
+       0.9498
+      ]
+     },
+     "B_aci D2_35 (coverage)": {
+      "est": 0.9854,
+      "ci95_station": [
+       0.9799,
+       0.9899
+      ],
+      "ci95_two_way": [
+       0.9662,
+       0.997
+      ]
+     },
+     "B-A D1 (coverage)": {
+      "est": 0.1498,
+      "ci95_station": [
+       0.1154,
+       0.196
+      ],
+      "ci95_two_way": [
+       0.1048,
+       0.1973
+      ]
+     },
+     "B-A D2 (coverage)": {
+      "est": 0.0434,
+      "ci95_station": [
+       0.0372,
+       0.0495
+      ],
+      "ci95_two_way": [
+       0.0168,
+       0.0712
+      ]
+     },
+     "B-A D2_35 (coverage)": {
+      "est": 0.0336,
+      "ci95_station": [
+       0.0276,
+       0.0395
+      ],
+      "ci95_two_way": [
+       0.0112,
+       0.0654
+      ]
+     },
+     "C-B D1 (coverage)": {
+      "est": 0.0029,
+      "ci95_station": [
+       -0.0049,
+       0.012
+      ],
+      "ci95_two_way": [
+       -0.0111,
+       0.0216
+      ]
+     },
+     "C-B D2 (coverage)": {
+      "est": -0.0288,
+      "ci95_station": [
+       -0.0342,
+       -0.0233
+      ],
+      "ci95_two_way": [
+       -0.0451,
+       -0.0116
+      ]
+     },
+     "C-B D2_35 (coverage)": {
+      "est": -0.1517,
+      "ci95_station": [
+       -0.1708,
+       -0.1321
+      ],
+      "ci95_two_way": [
+       -0.2982,
+       -0.0468
+      ]
+     },
+     "C-B E32 (Brier)": {
+      "est": 0.0018,
+      "ci95_station": [
+       -0.0003,
+       0.0043
+      ],
+      "ci95_two_way": [
+       -0.0013,
+       0.006
+      ]
+     },
+     "C-B E35 (Brier)": {
+      "est": 0.0048,
+      "ci95_station": [
+       0.0023,
+       0.0078
+      ],
+      "ci95_two_way": [
+       -0.0006,
+       0.0126
+      ]
+     },
+     "B-A E32 (Brier)": {
+      "est": -0.0084,
+      "ci95_station": [
+       -0.0101,
+       -0.0063
+      ],
+      "ci95_two_way": [
+       -0.0186,
+       -0.0014
+      ]
+     },
+     "B_aci-B D1 (coverage)": {
+      "est": 0.0039,
+      "ci95_station": [
+       0.0012,
+       0.0068
+      ],
+      "ci95_two_way": [
+       -0.0013,
+       0.0089
+      ]
+     },
+     "B_aci-B D2 (coverage)": {
+      "est": -0.0009,
+      "ci95_station": [
+       -0.0029,
+       0.0009
+      ],
+      "ci95_two_way": [
+       -0.0037,
+       0.0015
+      ]
+     },
+     "B_aci-B D2_35 (coverage)": {
+      "est": 0.001,
+      "ci95_station": [
+       -0.0004,
+       0.0023
+      ],
+      "ci95_two_way": [
+       -0.0007,
+       0.0032
+      ]
+     },
+     "B_online-B D1 (coverage)": {
+      "est": -0.029,
+      "ci95_station": [
+       -0.0376,
+       -0.0204
+      ],
+      "ci95_two_way": [
+       -0.0444,
+       -0.0126
+      ]
+     },
+     "B_online-B D2_35 (coverage)": {
+      "est": 0.0006,
+      "ci95_station": [
+       -0.0011,
+       0.0025
+      ],
+      "ci95_two_way": [
+       -0.0023,
+       0.005
+      ]
+     }
+    },
+    "hottest_tenth": {
+     "A D1 (coverage)": {
+      "est": 0.8062,
+      "ci95_station": [
+       0.7655,
+       0.8424
+      ],
+      "ci95_two_way": [
+       0.7517,
+       0.8622
+      ]
+     },
+     "B D1 (coverage)": {
+      "est": 0.9249,
+      "ci95_station": [
+       0.9032,
+       0.9443
+      ],
+      "ci95_two_way": [
+       0.8968,
+       0.9543
+      ]
+     },
+     "B_aci D1 (coverage)": {
+      "est": 0.9249,
+      "ci95_station": [
+       0.9036,
+       0.945
+      ],
+      "ci95_two_way": [
+       0.8963,
+       0.9586
+      ]
+     },
+     "B_online D1 (coverage)": {
+      "est": 0.9126,
+      "ci95_station": [
+       0.889,
+       0.934
+      ],
+      "ci95_two_way": [
+       0.8684,
+       0.9422
+      ]
+     },
+     "C D1 (coverage)": {
+      "est": 0.9173,
+      "ci95_station": [
+       0.894,
+       0.9373
+      ],
+      "ci95_two_way": [
+       0.8773,
+       0.9566
+      ]
+     },
+     "B D2 (coverage)": {
+      "est": 0.9456,
+      "ci95_station": [
+       0.9313,
+       0.9596
+      ],
+      "ci95_two_way": [
+       0.9267,
+       0.9759
+      ]
+     },
+     "C D2 (coverage)": {
+      "est": 0.9002,
+      "ci95_station": [
+       0.8828,
+       0.9172
+      ],
+      "ci95_two_way": [
+       0.8816,
+       0.9449
+      ]
+     },
+     "B_aci D2 (coverage)": {
+      "est": 0.9427,
+      "ci95_station": [
+       0.9278,
+       0.9578
+      ],
+      "ci95_two_way": [
+       0.9243,
+       0.9688
+      ]
+     },
+     "B D2_35 (coverage)": {
+      "est": 0.9615,
+      "ci95_station": [
+       0.948,
+       0.9725
+      ],
+      "ci95_two_way": [
+       0.9416,
+       0.9863
+      ]
+     },
+     "C D2_35 (coverage)": {
+      "est": 0.5802,
+      "ci95_station": [
+       0.5312,
+       0.6274
+      ],
+      "ci95_two_way": [
+       0.5157,
+       0.6866
+      ]
+     },
+     "B_aci D2_35 (coverage)": {
+      "est": 0.9637,
+      "ci95_station": [
+       0.9511,
+       0.9746
+      ],
+      "ci95_two_way": [
+       0.945,
+       0.988
+      ]
+     },
+     "B-A D1 (coverage)": {
+      "est": 0.1187,
+      "ci95_station": [
+       0.0852,
+       0.1623
+      ],
+      "ci95_two_way": [
+       0.0717,
+       0.167
+      ]
+     },
+     "B-A D2 (coverage)": {
+      "est": 0.0755,
+      "ci95_station": [
+       0.064,
+       0.0876
+      ],
+      "ci95_two_way": [
+       0.0531,
+       0.0947
+      ]
+     },
+     "B-A D2_35 (coverage)": {
+      "est": 0.0838,
+      "ci95_station": [
+       0.0691,
+       0.0989
+      ],
+      "ci95_two_way": [
+       0.0546,
+       0.1025
+      ]
+     },
+     "C-B D1 (coverage)": {
+      "est": -0.0076,
+      "ci95_station": [
+       -0.0174,
+       0.0026
+      ],
+      "ci95_two_way": [
+       -0.0354,
+       0.0105
+      ]
+     },
+     "C-B D2 (coverage)": {
+      "est": -0.0454,
+      "ci95_station": [
+       -0.0563,
+       -0.0354
+      ],
+      "ci95_two_way": [
+       -0.0706,
+       -0.0195
+      ]
+     },
+     "C-B D2_35 (coverage)": {
+      "est": -0.3813,
+      "ci95_station": [
+       -0.4262,
+       -0.3363
+      ],
+      "ci95_two_way": [
+       -0.4375,
+       -0.2866
+      ]
+     },
+     "C-B E32 (Brier)": {
+      "est": 0.0032,
+      "ci95_station": [
+       -0.0002,
+       0.007
+      ],
+      "ci95_two_way": [
+       -0.0058,
+       0.0096
+      ]
+     },
+     "C-B E35 (Brier)": {
+      "est": 0.0131,
+      "ci95_station": [
+       0.0061,
+       0.0215
+      ],
+      "ci95_two_way": [
+       -0.0132,
+       0.0256
+      ]
+     },
+     "B-A E32 (Brier)": {
+      "est": -0.0055,
+      "ci95_station": [
+       -0.0076,
+       -0.0032
+      ],
+      "ci95_two_way": [
+       -0.0166,
+       0.0004
+      ]
+     },
+     "B_aci-B D1 (coverage)": {
+      "est": 0.0,
+      "ci95_station": [
+       -0.0053,
+       0.0057
+      ],
+      "ci95_two_way": [
+       -0.0078,
+       0.0114
+      ]
+     },
+     "B_aci-B D2 (coverage)": {
+      "est": -0.0029,
+      "ci95_station": [
+       -0.0074,
+       0.0011
+      ],
+      "ci95_two_way": [
+       -0.0112,
+       0.0019
+      ]
+     },
+     "B_aci-B D2_35 (coverage)": {
+      "est": 0.0022,
+      "ci95_station": [
+       -0.0012,
+       0.0059
+      ],
+      "ci95_two_way": [
+       -0.0019,
+       0.0067
+      ]
+     },
+     "B_online-B D1 (coverage)": {
+      "est": -0.0123,
+      "ci95_station": [
+       -0.0243,
+       -0.0016
+      ],
+      "ci95_two_way": [
+       -0.0502,
+       0.0017
+      ]
+     },
+     "B_online-B D2_35 (coverage)": {
+      "est": 0.0029,
+      "ci95_station": [
+       -0.0023,
+       0.0083
+      ],
+      "ci95_two_way": [
+       -0.0131,
+       0.0094
+      ]
+     }
+    },
+    "n_station_blocks": 132,
+    "n_week_blocks": 5
+   }
+  }
+ }
+}
