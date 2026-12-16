@@ -2,7 +2,9 @@
 
 Air temperature, humidity and wind come from the station; global radiation and surface
 pressure from ERA5 through the Open-Meteo archive API (no key needed). The observation at
-hh:5x is used for hour hh+1. Diffuse and direct radiation are left for SOLWEIG to estimate.
+hh:5x is used for hour hh+1. Diffuse and direct radiation are left for SOLWEIG to estimate. Radiation at hour h is
+the mean over [h-1, h], as SOLWEIG assumes; ERA5 is requested in UTC and converted to the local clock
+(era5_hours explains why: the venue files of Nov 2026 carried radiation one hour early).
 
 Usage:
     python scripts/make_la_met.py --date 2019-07-30 --station VNY --lat 34.2735 --lon -118.41 \
@@ -55,11 +57,38 @@ def station_hours(station: str, day: date) -> dict[int, dict]:
 
 
 def era5_hours(lat: float, lon: float, day: date) -> dict:
+    """ERA5 hours 0-23 (local clock, daylight saving included) of the day.
+
+    Requested in UTC and converted with the zone's real offset at each hour (zoneinfo), never with the archive's
+    local time: with timezone=America/Los_Angeles the archive returns ONE fixed utc_offset_seconds for the whole
+    series (on 9-10 Dec 2026: -28800, i.e. standard time, also for summer dates), so its "local" labels are one hour
+    off the clock in summer. Radiation labelled T (UTC) is the mean over [T-1 h, T] (checked on six clear summer days
+    2019-2022 at both tile points, scripts/check_openmeteo_labels.py, figures/more_days/openmeteo_labels.json: with
+    the labels converted by the archive's stated offset, a clear-sky curve averaged over the preceding hour fits with
+    RMSE 7-38 W/m2, over the following hour 135-151 W/m2; GMT requests give the same), which is what
+    SOLWEIG assumes (it puts the sun at the label minus half a time step, solweig_gpu sun_position.py). The met files
+    made with the archive's local labels before 1 Nov 2026 (data/la/met_pacoima_*) match this; the venue files of
+    3-4 Nov 2026 (data/la/met_expo_*) carry radiation and pressure one hour early, consistent with the archive taking
+    the zone's offset at request time (US daylight saving ended on 1 Nov 2026)."""
+    from datetime import datetime, timezone
+    from zoneinfo import ZoneInfo
+
     d = json.loads(fetch(OPEN_METEO, {
-        "latitude": lat, "longitude": lon, "start_date": day.isoformat(), "end_date": day.isoformat(),
+        "latitude": lat, "longitude": lon, "start_date": (day - timedelta(days=1)).isoformat(),
+        "end_date": (day + timedelta(days=1)).isoformat(),
         "hourly": "temperature_2m,relative_humidity_2m,wind_speed_10m,surface_pressure,shortwave_radiation",
-        "timezone": "America/Los_Angeles", "wind_speed_unit": "ms"}))
-    return d["hourly"]
+        "timezone": "GMT", "wind_speed_unit": "ms"}))
+    if d.get("utc_offset_seconds", 0) != 0:
+        raise SystemExit(f"expected UTC labels, got offset {d['utc_offset_seconds']} s")
+    tz = ZoneInfo("America/Los_Angeles")
+    idx = {}
+    for i, t in enumerate(d["hourly"]["time"]):
+        loc = datetime.fromisoformat(t).replace(tzinfo=timezone.utc).astimezone(tz)
+        if loc.date() == day:
+            idx[loc.hour] = i
+    if sorted(idx) != list(range(24)):
+        raise SystemExit(f"local hours of {day} incomplete: {sorted(idx)}")
+    return {k: [v[idx[h]] for h in range(24)] for k, v in d["hourly"].items() if k != "time"}
 
 
 def main() -> None:

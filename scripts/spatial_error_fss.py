@@ -17,7 +17,7 @@ when close, part of each is local).
 Scored as in analyse_la_forecast_error.py: each of the 20 members in turn is the truth, the others the forecast;
 fractions skill score against neighbourhood size for (i) UTCI above 32 C for 4 h or more, (ii) each map's
 hottest 10% of outdoor pixels at 15:00, (iii) its coolest 10% (shade) and (iv) its hotter half. At 15:00 the top of
-the UTCI distribution is flat (40% of the venue's outdoor pixels lie within 0.5 C of the 90th percentile), so (ii)
+the UTCI distribution is flat (30% of the venue's outdoor pixels lie within 0.5 C of the 90th percentile), so (ii)
 is decided by tenths of a degree; (iii) and (iv) test the sun-shade pattern. Also the correlation between members'
 UTCI anomaly maps (tile mean removed) and the UTCI change at 15:00 split into the tile mean and the spread across
 pixels.
