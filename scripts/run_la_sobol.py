@@ -29,6 +29,13 @@ Usage:
     python scripts/run_la_sobol.py prepare --n 128
     python scripts/run_la_sobol.py run --worker 0 --workers 2
     python scripts/run_la_sobol.py extend --n 512      (then run again; analyse with --n 128 for the pilot)
+
+Other days (--date, before the command): the same site and design on another day, forced by
+data/la/met_<tile>_<YYYYMMDD>.txt (make_la_met.py), in the run folder <site folder>_<YYYYMMDD>. The geometry does
+not depend on the day, so prepare --from-work copies the crop, the prepared inputs and the sky view factor of a
+finished folder of the same site and replaces only the met file:
+    python scripts/run_la_sobol.py --site pacoima_measured --date 2020-08-19 prepare --n 128 \
+        --from-work SOBOL_ROOT/sobol_la_measured
 """
 
 from __future__ import annotations
@@ -36,6 +43,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import json
+import os
 import shutil
 import sys
 import time
@@ -47,11 +55,23 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-WORK = Path.home() / "sobol_la"
+# run folders live under SOBOL_ROOT (default: home), e.g. a cluster scratch directory
+_ROOT = Path(os.environ.get("SOBOL_ROOT", Path.home()))
+WORK = _ROOT / "sobol_la"
 # --site: Pacoima with the fitted ground model (the default, the runs on disk), or the venue tile with SOLWEIG's own
 # ground model (the fitted one is Pacoima's measured asphalt and does not transfer)
-SITES = {"pacoima": {"work": Path.home() / "sobol_la", "rasters": "pacoima", "met": "met_pacoima_20190730.txt", "fitted": True},
-         "expo": {"work": Path.home() / "sobol_expo", "rasters": "expo_park", "met": "met_expo_20190730.txt", "fitted": False}}
+SITES = {"pacoima": {"work": _ROOT / "sobol_la", "rasters": "pacoima", "met": "met_pacoima_20190730.txt", "fitted": True},
+         "expo": {"work": _ROOT / "sobol_expo", "rasters": "expo_park", "met": "met_expo_20190730.txt", "fitted": False},
+         # as pacoima, but air temperature, humidity and radiation drawn from HRRR's MEASURED 1 h forecast errors at
+         # LA stations on the hottest 10% of days (scripts/measured_ranges.py): the design samples a uniform
+         # u in [0, 1] for these three and maps it through the measured quantile function (1st-99th percentile);
+         # Sobol indices are the same for u and for the mapped input. Other inputs keep RANGES.
+         "pacoima_measured": {"work": _ROOT / "sobol_la_measured", "rasters": "pacoima",
+                              "met": "met_pacoima_20190730.txt", "fitted": True, "measured": True},
+         # the same with HRRR's day-ahead errors (leads 24-29 h, summer 2022; measured_ranges.py 24)
+         "pacoima_measured_f24": {"work": _ROOT / "sobol_la_measured_f24", "rasters": "pacoima",
+                                  "met": "met_pacoima_20190730.txt", "fitted": True, "measured": "_f24"}}
+MEASURED = ("ta_add", "rh_add", "kdown_scale")
 SITE = SITES["pacoima"]
 SIZE = 500
 DATE = "2019-07-30"
@@ -59,11 +79,41 @@ MAP_HOURS = (13, 16, 21)
 THRESHOLDS = (32.0, 38.0, 46.0)
 
 
+def select(site: str, date: str | None = None, suffix: str | None = None) -> None:
+    """Set SITE, WORK and DATE for a site; with another date than DATE, the met file met_<tile>_<YYYYMMDD>.txt of
+    data/la and the run folder <site folder>_<YYYYMMDD> (the 30 Jul 2019 folders keep their names); with a suffix,
+    the run folder gets _<suffix> appended (e.g. the same day with another met file, prepare --met)."""
+    global SITE, WORK, DATE
+    SITE = dict(SITES[site])
+    WORK = SITE["work"]
+    if date and date != DATE:
+        tag = date.replace("-", "")
+        SITE["met"] = f"met_{SITE['rasters'].split('_')[0]}_{tag}.txt"
+        SITE["work"] = WORK = WORK.with_name(f"{WORK.name}_{tag}")
+        DATE = date
+    if suffix:
+        SITE["work"] = WORK = WORK.with_name(f"{WORK.name}_{suffix}")
+
+
 def problem() -> dict:
     from run_la_ensemble import RANGES
 
     names = [k for k in RANGES if k != "coated_albedo"]
-    return {"num_vars": len(names), "names": names, "bounds": [list(RANGES[k]) for k in names]}
+    bounds = [[0.0, 1.0] if SITE.get("measured") and k in MEASURED else list(RANGES[k]) for k in names]
+    out = {"num_vars": len(names), "names": names, "bounds": bounds}
+    if SITE.get("measured"):
+        suf = SITE["measured"] if isinstance(SITE["measured"], str) else ""
+        q = json.loads((ROOT / "figures" / "street_ta" / f"measured_quantiles{suf}.json").read_text())
+        out["measured_quantiles"] = {k: q[k][1:100] for k in MEASURED} | {"source": q["source"]}
+    return out
+
+
+def to_input(p: dict, name: str, value: float) -> float:
+    """Design value -> model input: the measured quantile function for the measured inputs, else unchanged."""
+    q = p.get("measured_quantiles", {}).get(name)
+    if q is None:
+        return value
+    return float(np.interp(value, np.linspace(0, 1, len(q)), q))
 
 
 def prepare(args) -> None:
@@ -79,19 +129,35 @@ def prepare(args) -> None:
         from SALib.sample import saltelli as sampler
     WORK.mkdir(parents=True, exist_ok=True)
     raster = WORK / "rasters"
-    centred_crop((ROOT / "data" / "la" / SITE["rasters"]).resolve(), raster, SIZE)
-    setup = Setup(raster_dir=raster, met_file=(ROOT / "data" / "la" / SITE["met"]).resolve(),
-                  runs_dir=WORK / "base", date=DATE, tile_size=SIZE)
-    with compact_masks("bits", svf=True), fast_sky_shadow(), tight_bound():
-        prepare_tile(setup)
+    met = Path(args.met).resolve() if getattr(args, "met", None) else (ROOT / "data" / "la" / SITE["met"]).resolve()
+    SITE["met"] = str(met) if getattr(args, "met", None) else SITE["met"]
+    if args.from_work:  # same tile, another day: copy the geometry, replace the met file (what preprocess does)
+        src = Path(args.from_work)
+        src_pre = Path((src / "preprocess_dir.txt").read_text().strip())
+        shutil.copytree(src / "rasters", raster, dirs_exist_ok=True)
+        try:
+            pre_dir = WORK / src_pre.relative_to(src)
+        except ValueError:
+            pre_dir = WORK / "base" / "shared" / "processed_inputs"
+        shutil.copytree(src_pre, pre_dir, ignore=shutil.ignore_patterns("metfiles*"), dirs_exist_ok=True)
+        (pre_dir / "metfiles").mkdir(exist_ok=True)
+        for f in (src_pre / "metfiles").glob("*.txt"):
+            shutil.copyfile(met, pre_dir / "metfiles" / f.name)
+    else:
+        centred_crop((ROOT / "data" / "la" / SITE["rasters"]).resolve(), raster, SIZE)
+        setup = Setup(raster_dir=raster, met_file=met, runs_dir=WORK / "base", date=DATE, tile_size=SIZE)
+        with compact_masks("bits", svf=True), fast_sky_shadow(), tight_bound():
+            prepare_tile(setup)
+        pre_dir = setup.preprocess_dir
     p = problem()
     X = sampler.sample(p, args.n, calc_second_order=False, seed=args.seed)
     np.save(WORK / "X.npy", X)
     (WORK / "problem.json").write_text(json.dumps(p | {"n_base": args.n, "seed": args.seed, "runs": len(X),
                                                        "size_px": SIZE, "date": DATE, "site": SITE["rasters"],
                                                        "structure": "fitted, tau 4 h" if SITE["fitted"] else "default",
-                                                       "map_hours": MAP_HOURS, "thresholds": THRESHOLDS}, indent=2))
-    (WORK / "preprocess_dir.txt").write_text(str(setup.preprocess_dir))
+                                                       "map_hours": MAP_HOURS, "thresholds": THRESHOLDS,
+                                                       "met": SITE["met"]}, indent=2))
+    (WORK / "preprocess_dir.txt").write_text(str(pre_dir))
     print(f"[sobol] prepared: {len(X)} runs ({args.n} x ({p['num_vars']} + 2)), inputs {p['names']}", flush=True)
 
 
@@ -151,7 +217,7 @@ def run(args) -> None:
     todo = [i for i in range(len(X)) if i % args.workers == args.worker and not (WORK / "runs" / f"{i:05d}.json").exists()]
     t_start = time.perf_counter()
     for n_done, i in enumerate(todo):
-        v = dict(zip(p["names"], map(float, X[i])))
+        v = {k: to_input(p, k, float(x)) for k, x in zip(p["names"], X[i])}
         sample = {k: v[k] for k in ("ta_add", "rh_add", "wind_scale", "kdown_scale", "albedo_b", "ewall")}
         paved = {"albedo": v["regular_albedo"], "emissivity": v["paved_emissivity"]}
         if SITE["fitted"]:
@@ -190,19 +256,23 @@ def run(args) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--site", choices=list(SITES), default="pacoima")
+    ap.add_argument("--date", help="another day (YYYY-MM-DD): met file data/la/met_<tile>_<YYYYMMDD>.txt, run folder "
+                    "<site folder>_<YYYYMMDD>")
+    ap.add_argument("--suffix", help="append _<suffix> to the run folder")
     sub = ap.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("prepare")
     a.add_argument("--n", type=int, default=128, help="base samples (a power of 2)")
     a.add_argument("--seed", type=int, default=0)
+    a.add_argument("--from-work", help="copy crop, prepared inputs and sky view factor from this run folder of the "
+                   "same site (other day); only the met file is replaced")
+    a.add_argument("--met", help="met file to use instead of data/la/<the site's met file>")
     b = sub.add_parser("run")
     b.add_argument("--worker", type=int, default=0)
     b.add_argument("--workers", type=int, default=1)
     c = sub.add_parser("extend")
     c.add_argument("--n", type=int, required=True, help="new number of base samples (a power of 2)")
     args = ap.parse_args()
-    global WORK, SITE
-    SITE = SITES[args.site]
-    WORK = SITE["work"]
+    select(args.site, args.date, args.suffix)
     {"prepare": prepare, "run": run, "extend": extend}[args.cmd](args)
 
 
