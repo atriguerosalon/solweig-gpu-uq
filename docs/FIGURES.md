@@ -163,6 +163,53 @@ Calibrate the hours or the decision? People act on numbers computed from a whole
 
 The hourly intervals themselves cover 0.89 overall and 0.83 on the hottest tenth of days. Limits: air temperature only, one summer, 1 h forecasts, station scale; B assumes whole-day errors are exchangeable between stations, which 5 km blocks make only approximate. Data: `figures/street_ta/decision_calibration.json`. Script: `scripts/decision_calibration.py`.
 
+### figures/street_ta/decision_calibration_final_3y.png
+
+![](../figures/street_ta/decision_calibration_final_3y.png)
+
+The question of decision_calibration.png over three summers, 2021-2023, about 390 public stations, HRRR 1 h forecasts. P4: each summer tested after fitting on the other two; "pooled" is the three together. P5: fitted on the earlier summers only, as in operation. "hot": the hottest tenth of days of each summer. A perfect 90% interval sits on the dashed line.
+
+**a** Daily maximum. Hours drawn as independent cover it 55% of the time (pooled). Calibrating the decision directly gives 91%, whole-day error trajectories 86%, and the same trajectories with a level that adapts to recent misses and only ever widens 90% (95% interval 87-92%, resampling station blocks and weeks).
+**b, c** Hours above 32 and 35 °C. The rare threshold separates the methods: above 35 °C on the hottest days the decision-level intervals cover 61% (47% in 2022 when fitted on 2021 alone), the trajectories 98%. Counts of hours are whole numbers, so coverage above 90% is partly forced.
+**d** Brier score of the event "4 h or more above 32 °C" for the methods that give a probability of their own.
+
+Data: `decision_calibration_final_3y.json`; 24 and 48 h, summer 2022 alone, the August-September 2020 heatwave and a second random seed are in the other `decision_calibration_final_*` files, the same on UTCI and WBGT (`utci_station_calibration.py`) in `decision_calibration_utci_*_final.json` and `decision_calibration_wbgt_*_final.json`. Script: `scripts/decision_calibration.py --years 2021 2022 2023 --online --aci --aci-widen`.
+
+### figures/street_ta/la_utci_climatology.png
+
+![](../figures/street_ta/la_utci_climatology.png)
+
+Heat stress at ten Los Angeles airport stations, June to September 2006-2025 (two stations from 2009), for a person in open sun and in deep shade. Mean radiant temperature is a simple six-directional model, not SOLWEIG.
+
+**a** Share of afternoons with UTCI of 32 °C or more at 15:00 (dark part: 38 °C or more). Downtown 78% in the sun and 3% in shade; the San Fernando Valley stations 69-83% and 14-26%.
+**b** Mean summer day in the sun. The coast peaks before noon, the valleys in mid-afternoon.
+**c** Share of the variance of UTCI at 15:00 explained by each input alone, one dot per station (eight; two have no night data). Air temperature 78-92%.
+
+Data: `la_utci_climatology.json`. Script: `scripts/la_utci_climatology.py`.
+
+### figures/street_ta/heatwave_uniformity.png
+
+![](../figures/street_ta/heatwave_uniformity.png)
+
+Is air temperature uniform across the basin on the hottest days? Public stations without the citizen network, 15:00 and 04:00 PDT, summers 2021-2023, hottest tenth of days against the rest.
+
+**a** Mean absolute difference between two stations against their distance.
+**b** Spread across stations (bars), of HRRR at the same places (solid) and of what is left below its 3 km grid (dotted). By day HRRR resolves most of the spread and 1.3 K is left; on hot nights 2.4 K is left, against 1.6 K on other nights.
+**c** Within 5 km of the coast against more than 30 km inland: about 7 K apart on the hottest afternoons.
+
+Data: `heatwave_uniformity.json`; Phoenix, Austin and San Diego in `city_uniformity.json` (`scripts/city_uniformity.py`). Script: `scripts/heatwave_uniformity.py`.
+
+### figures/street_ta/la_met_check.png
+
+![](../figures/street_ta/la_met_check.png)
+
+HRRR's 1 h forecast of global radiation against 122 pyranometers, mostly summer 2022.
+
+**a** Bias and mean absolute error by hour; the dotted line (right axis) is 10% of the measured mean, the error the first Sobol runs assumed. HRRR is 15% too high on average, 3% in clear hours and 131% in cloudy ones.
+**b** The same for mornings, by distance to the coast, in percent of the measured mean.
+
+Humidity and wind are in the JSON: HRRR is 2 K too dry in dewpoint on hot afternoons and 1.5 m/s stronger than the station anemometers. Data: `la_met_check.json`. Script: `scripts/la_met_analysis.py` (data from `scripts/la_met_obs.py`).
+
 ### figures/spatial_error/spatial_error_fss.png
 
 ![](../figures/spatial_error/spatial_error_fss.png)

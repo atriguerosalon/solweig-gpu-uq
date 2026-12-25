@@ -570,11 +570,13 @@ def figure(rep_all, path, cases=None):
         fig.set_size_inches(max(13.5, 1.1 * len(cases) * 4 / 2.2), 3.6)
     x = np.arange(len(cases))
     for j, (k, title) in enumerate((("D1", "daily maximum"), ("D2", "hours above 32 °C"), ("D2_35", "hours above 35 °C"))):
-        for i, m in enumerate([m for m in METHODS if m in rep_all[cases[0][0]]["methods"]]):
+        low = 1.0
+        for i, m in enumerate([m for m in col if m in rep_all[cases[0][0]]["methods"]]):  # as in the JSON (--replot)
             ys = [rep_all[p]["methods"][m][k].get(g, {}).get("coverage_90", np.nan) for p, g, _ in cases]
+            low = min(low, np.nanmin(ys))
             ax[j].plot(x + (i - 1.5) * 0.12, ys, "o", color=col[m], ms=4, label=lab[m])
         ax[j].axhline(0.9, color="0.5", lw=0.7, ls="--")
-        ax[j].set_ylim(0.55, 1.0)
+        ax[j].set_ylim(min(0.55, low - 0.03), 1.005)  # every point visible
         ax[j].set_xticks(x, [c[2] for c in cases], rotation=20)
         ax[j].set_ylabel("coverage of 90% intervals")
         ax[j].set_title(title, fontsize=8)
