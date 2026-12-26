@@ -1,7 +1,7 @@
-"""Can radiation errors be shortcut once SOLWEIG's switches are known? A per-hour lookup table.
+"""Can radiation errors be shortcut despite SOLWEIG's clearness switches? A per-hour lookup table.
 
-case_study_met.py: a per-hour radiation slope (one run at x 1.1) leaves products off at 5.4% of
-pixels, because Tmrt responds to radiation in steps (radiation_sweep.py, radiation_switches.py).
+case_study_met.py: a per-hour radiation slope (one run at x 1.1) leaves products off at 5.2% of
+pixels, because Tmrt is not linear in radiation (radiation_sweep.py, radiation_switches.py).
 But an error at one hour barely reaches later hours (radiation_memory.py), so Tmrt at hour h is
 close to a function of that hour's radiation scale alone. Two shortcuts that use that:
 

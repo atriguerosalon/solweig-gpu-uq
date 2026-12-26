@@ -1,4 +1,4 @@
-"""Which clearness switch makes Tmrt jump? Log SOLWEIG's clearness values per hour while scaling radiation.
+"""Which clearness switches does scaled radiation cross? Log SOLWEIG's clearness values per hour while scaling radiation.
 
 Follow-up to radiation_sweep.py. SOLWEIG-GPU v2.0.0 (solweig.py, Solweig_2022a_calc, daytime) turns
 the global radiation into three clearness values, each with a switch:
@@ -12,7 +12,9 @@ the global radiation into three clearness values, each with a switch:
 
 The run is wrapped so every call of clearnessindex_2013b and diffusefraction is recorded; CI_TgG is
 recomputed from the recorded values exactly as in the code. Radiation is scaled by f at 7, 12 and
-17 h, as in radiation_sweep.py, for f around the jumps found there.
+17 h, as in radiation_sweep.py, for f from 0.9 to 1.1.
+With the corrected radiation timing the scaling crosses CI = 0.95 and the caps at 1 at 12 and 17 h, and mean Tmrt stays
+smooth through both; the jumps this script was written for came from the old timing.
 
 Usage (after case_study.py):
     python scripts/radiation_switches.py --tag expo

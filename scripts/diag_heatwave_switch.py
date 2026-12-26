@@ -12,6 +12,13 @@ capped at 1 and CI_TgG is above its cap, and the Ta error alone leaves Kt unchan
 jumps 9.5 K between radiation x 0.995 and x 1.00. The switch is elsewhere (not identified; next
 suspect: the discrete sky-clearness categories of the Perez anisotropic sky).
 
+Cause (found in December 2026): not a switch but the input. The weather file had radiation one hour early (ERA5 through
+Open-Meteo came back with a fixed UTC-8 offset, read as daylight time; fixed in make_la_met.py). At 8 h SOLWEIG then got
+more radiation than a clear sky can give, which is what Kt above 1 was saying. With the corrected file the 14-17 C member
+errors fall to 2.9-4.8 C. Kept as a reminder: Kt well above 1 at low sun means check the clock of the radiation first,
+on a clear day (the radiation-weighted centre of the day should sit at solar noon), before looking for a cause in the model.
+The numbers above and in the JSON are from the old file.
+
 Usage (after shortcut_suite.py --tag expo_0906):
     python scripts/diag_heatwave_switch.py
 """

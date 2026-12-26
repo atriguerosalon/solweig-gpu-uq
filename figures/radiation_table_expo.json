@@ -1,4 +1,5 @@
 {
+  "note_dec2026": "Heat results recomputed in December 2026 with the corrected radiation timing of the Exposition Park weather file (one hour later than before). Run times and GPU memory, where given, are the original ones, measured on an RTX 4070 Laptop GPU.",
   "grid": [
     0.7,
     0.75,
@@ -19,36 +20,36 @@
     "e": {
       "what": "4 physics runs: two-sided radiation slope (x 1.1 and x 0.9 runs) + Ta slope",
       "member_utci_error": {
-        "mean_abs": 0.02726630913093686,
-        "p99_abs": 0.2762346029281616,
-        "max_abs": 5.052036285400391
+        "mean_abs": 0.025171522237360477,
+        "p99_abs": 0.18866653740406036,
+        "max_abs": 2.800384521484375
       },
       "products_abs_diff": {
         "p_4h_above_32": {
-          "mean": 0.001806222883076821,
-          "pixels_differing_pct": 3.4830335445355582
+          "mean": 0.0019410446187818331,
+          "pixels_differing_pct": 3.7571155916066536
         },
         "p_above_38_at_15": {
-          "mean": 2.149935085830957e-06,
-          "pixels_differing_pct": 0.004299870171661914
+          "mean": 0.0001612451314373218,
+          "pixels_differing_pct": 0.3220741464064182
         }
       }
     },
     "f": {
       "what": "13 + 1 physics runs: per-hour table in the radiation scale + Ta slope",
       "member_utci_error": {
-        "mean_abs": 0.01782943429425359,
-        "p99_abs": 0.15963636934757233,
-        "max_abs": 1.917449951171875
+        "mean_abs": 0.01848670644685626,
+        "p99_abs": 0.10043473541736603,
+        "max_abs": 0.5405426025390625
       },
       "products_abs_diff": {
         "p_4h_above_32": {
-          "mean": 0.0011258724575283797,
-          "pixels_differing_pct": 2.2238651116856603
+          "mean": 0.0012504299870171663,
+          "pixels_differing_pct": 2.4603579711270656
         },
         "p_above_38_at_15": {
-          "mean": 2.288640575239406e-06,
-          "pixels_differing_pct": 0.004577281150478812
+          "mean": 0.0004637618038371487,
+          "pixels_differing_pct": 0.9275236076742974
         }
       }
     }

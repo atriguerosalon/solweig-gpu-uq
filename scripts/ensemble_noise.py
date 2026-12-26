@@ -1,7 +1,7 @@
 """How much do two equally valid 20-member ensembles disagree? A yardstick for the shortcuts.
 
 case_study.py compares a two-run shortcut with the full-physics ensemble: their products differ by
-one member or more at 1.6% of pixels. A 20-member ensemble has its own sampling noise, so the
+one member or more at 1.5% of pixels. A 20-member ensemble has its own sampling noise, so the
 fair comparison is with a second, independent ensemble of the same error statistics (AR(1) in
 time, lag-1 correlation 0.9, sd 1.5 K; new seed), also run with full physics. Same venue tile,
 our code, SOLWEIG's own physics, same products: P(UTCI > 32 C for 4 h or more), P(> 38 C at 15:00).

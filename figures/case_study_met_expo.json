@@ -1,4 +1,5 @@
 {
+  "note_dec2026": "Heat results recomputed in December 2026 with the corrected radiation timing of the Exposition Park weather file (one hour later than before). Run times and GPU memory, where given, are the original ones, measured on an RTX 4070 Laptop GPU.",
   "tag": "expo",
   "date": "2019-07-30",
   "members": 20,
@@ -99,75 +100,75 @@
     }
   },
   "full_physics_products": {
-    "p_4h_above_32": 0.8358422613433352,
-    "p_above_38_at_15": 3.190226256394323e-06
+    "p_4h_above_32": 0.8421118881700864,
+    "p_above_38_at_15": 0.0023063255251389828
   },
   "shortcuts": {
     "b": {
       "what": "1 physics run: unperturbed Tmrt, member Ta and wind in UTCI",
       "member_utci_error": {
-        "mean_abs": 0.43785298690199853,
-        "p99_abs": 1.2879872351884842,
-        "max_abs": 3.203878402709961
+        "mean_abs": 0.4389074698090553,
+        "p99_abs": 1.265725713968277,
+        "max_abs": 2.5992584228515625
       },
       "products_abs_diff": {
         "p_4h_above_32": {
-          "mean": 0.019119858187507634,
-          "max": 0.40000000000000036,
-          "pixels_differing_pct": 23.507251522986277
+          "mean": 0.018882949211598,
+          "max": 0.4500000000000003,
+          "pixels_differing_pct": 26.45155294665942
         },
         "p_above_38_at_15": {
-          "mean": 7.3860673109999e-05,
-          "max": 0.05,
-          "pixels_differing_pct": 0.14772134621999802
+          "mean": 0.004001306605710227,
+          "max": 0.05000000000000002,
+          "pixels_differing_pct": 8.002613211420455
         }
       }
     },
     "c": {
       "what": "2 physics runs: + per-pixel dTmrt/dTa",
       "member_utci_error": {
-        "mean_abs": 0.17870475910604,
-        "p99_abs": 1.1082201987504958,
-        "max_abs": 3.3041744232177734
+        "mean_abs": 0.1742732126265764,
+        "p99_abs": 1.090328612923622,
+        "max_abs": 3.1771888732910156
       },
       "products_abs_diff": {
         "p_4h_above_32": {
-          "mean": 0.010573588810350762,
-          "max": 0.35000000000000026,
-          "pixels_differing_pct": 14.888369822124082
+          "mean": 0.010068839534393413,
+          "max": 0.3500000000000002,
+          "pixels_differing_pct": 16.836488420865745
         },
         "p_above_38_at_15": {
-          "mean": 0.0015814506374904295,
-          "max": 0.05,
-          "pixels_differing_pct": 3.1629012749808587
+          "mean": 0.02232763068831212,
+          "max": 0.05000000000000002,
+          "pixels_differing_pct": 44.65526137662424
         }
       }
     },
     "d": {
       "what": "3 physics runs: + per-pixel dTmrt/d(radiation fraction)",
       "member_utci_error": {
-        "mean_abs": 0.045594499772414566,
-        "p99_abs": 0.5485265225172042,
-        "max_abs": 3.523609161376953
+        "mean_abs": 0.03189850398339331,
+        "p99_abs": 0.24037423729896545,
+        "max_abs": 2.800384521484375
       },
       "products_abs_diff": {
         "p_4h_above_32": {
-          "mean": 0.0029597670857421867,
-          "max": 0.30000000000000016,
-          "pixels_differing_pct": 5.352506130782632
+          "mean": 0.0027109294377434287,
+          "max": 0.2500000000000002,
+          "pixels_differing_pct": 5.159566795015479
         },
         "p_above_38_at_15": {
-          "mean": 2.843462532873201e-06,
-          "max": 0.05,
-          "pixels_differing_pct": 0.005686925065746402
+          "mean": 0.0010845382216846614,
+          "max": 0.05000000000000002,
+          "pixels_differing_pct": 2.169076443369323
         }
       }
     }
   },
   "slope_dtmrt_dkfrac_at_13h": {
-    "p1": -8.67462158203125,
-    "median": 18.135986328125,
-    "p99": 27.86147766113281
+    "p1": -10.4443359375,
+    "median": 18.663330078125,
+    "p99": 29.6575927734375
   },
   "shortcut_seconds": 166.18158123299872
 }
